@@ -8,13 +8,13 @@
   "procs": 1,
   "threads_per_proc": 64,
   "requests_in_window": 15000,
-  "achieved_rps": 12.766666666666667,
+  "achieved_rps": 12.8,
   "p50_ms": 30001.0,
   "p95_ms": 43500.1,
   "p99_ms": 44700.020000000004,
   "mean_ms": 30001.0,
   "non2xx_share": 1.0,
-  "L_mean": 10115.408454704842,
-  "L_max": 17346,
+  "L_mean": 11943.61500596698,
+  "L_max": 19242,
   "instances": {}
 }
