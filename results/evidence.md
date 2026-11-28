@@ -4,10 +4,10 @@
 `docker compose ps --format table {{.Name}}	{{.Status}}	{{.Ports}}`
 
 ```
-NAME           STATUS                      PORTS
-shifts-db-1    Up 10 minutes (healthy)     5432/tcp
-shifts-lb-1    Up 9 minutes                0.0.0.0:18080->80/tcp, [::]:18080->80/tcp
-shifts-web-1   Up 10 minutes (unhealthy)   8000/tcp
+NAME           STATUS                     PORTS
+shifts-db-1    Up 8 minutes (healthy)     5432/tcp
+shifts-lb-1    Up 7 minutes               0.0.0.0:18080->80/tcp, [::]:18080->80/tcp
+shifts-web-1   Up 8 minutes (unhealthy)   8000/tcp
 ```
 
 ## Розмір фінального образу

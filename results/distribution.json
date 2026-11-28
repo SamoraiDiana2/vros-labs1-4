@@ -1,0 +1,10 @@
+{
+  "requests": 300,
+  "by_X-Instance_header": {
+    "null": 300
+  },
+  "by_nginx_upstream_addr": {
+    "172.18.0.3:8000": 151,
+    "172.18.0.4:8000": 150
+  }
+}

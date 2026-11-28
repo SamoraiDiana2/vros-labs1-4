@@ -1,0 +1,22 @@
+{
+  "mode": "closed",
+  "client": "asyncio",
+  "base": "http://127.0.0.1:18080",
+  "path": "/shifts/{id}",
+  "concurrency": 12214,
+  "warmup_s": 10,
+  "duration_s": 30,
+  "procs": 1,
+  "requests_in_window": 132192,
+  "achieved_rps": 4373.933333333333,
+  "p50_ms": 1.059564499996668,
+  "p95_ms": 2.6124764999622117,
+  "p99_ms": 8.12085150993425,
+  "mean_ms": 400.8133531950194,
+  "non2xx_share": 1.0,
+  "L_mean": 12213.996735866527,
+  "L_max": 12214,
+  "instances": {
+    "": 131263
+  }
+}
