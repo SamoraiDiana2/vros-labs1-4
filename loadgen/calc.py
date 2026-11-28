@@ -25,11 +25,16 @@ class KarpFlattCalculator:
         for rate in rates:
             a, b = agg.get(f"1x/{rate}"), agg.get(f"2x/{rate}")
             if a and b:
-                s = b["achieved_rps"] / a["achieved_rps"]
-                e = (1 / s - 0.5) / 0.5
-                out.append(
+                if a==0:
+                    out.append(
+                    f"| {rate} | {a['achieved_rps']:.1f} | {b['achieved_rps']:.1f} | '-' | '-' |"
+                    )
+                else:
+                    s = b["achieved_rps"] / a["achieved_rps"]
+                    e = (1 / s - 0.5) / 0.5
+                    out.append(
                     f"| {rate} | {a['achieved_rps']:.1f} | {b['achieved_rps']:.1f} | {s:.3f} | {e:.3f} |"
-                )
+                    )
 
         return out
 
