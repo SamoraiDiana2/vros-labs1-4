@@ -4,10 +4,11 @@
 `docker compose ps --format table {{.Name}}	{{.Status}}	{{.Ports}}`
 
 ```
-NAME           STATUS                     PORTS
-shifts-db-1    Up 8 minutes (healthy)     5432/tcp
-shifts-lb-1    Up 7 minutes               0.0.0.0:18080->80/tcp, [::]:18080->80/tcp
-shifts-web-1   Up 8 minutes (unhealthy)   8000/tcp
+NAME           STATUS                        PORTS
+shifts-db-1    Up About a minute (healthy)   5432/tcp
+shifts-lb-1    Up 33 seconds                 0.0.0.0:18080->80/tcp, [::]:18080->80/tcp
+shifts-web-1   Up About a minute (healthy)   8000/tcp
+shifts-web-2   Up About a minute (healthy)   8000/tcp
 ```
 
 ## Розмір фінального образу
@@ -60,7 +61,7 @@ LogConfig Type=json-file Config={"max-file":"3","max-size":"50m"}
 `docker inspect shifts-web-1 --format {{json .Config.Healthcheck.Test}} => {{.State.Health.Status}}`
 
 ```
-["CMD","curl","-f","http://127.0.0.1:8000/healthz"] => unhealthy
+["CMD","curl","-f","http://127.0.0.1:8000/healthz"] => healthy
 ```
 
 ## Обмеження ресурсів web
@@ -103,4 +104,5 @@ db:5432 підключення є
 
 ```
 shifts-web-1
+shifts-web-2
 ```

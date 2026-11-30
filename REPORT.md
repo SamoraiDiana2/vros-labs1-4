@@ -349,11 +349,11 @@ LB_PORT=18080
 ## 4. Розмір образу і час до першої відповіді `/healthz`
 
 - **Розмір образу.** `docker image inspect shifts:latest --format '{{.Size}}'` повертає
-  **337 754 741 байт (приблизно 322,1 МБ)**. Docker Desktop зі сховищем containerd повертає тут розмір стисненого
-  вмісту. Сума розмірів шарів у `docker image history` (110 + 41,4 + 4,9 + 87,7 МБ) дає **приблизно 248 МБ**
+  **327 498 300 байт (приблизно 312,3 МБ)**. Docker Desktop зі сховищем containerd повертає тут розмір стисненого
+  вмісту. Сума розмірів шарів у `docker image history` (101 + 41,4 + 4,9 + 87,7 МБ) дає **приблизно 239 МБ**
   у розпакованому вигляді. Обидва значення наведено свідомо, щоб було видно, яка саме метрика використана.
 - **Час від `docker compose up` до першого 200 на `/healthz`** (образи зібрані, томи порожні, `down -v` перед кожним
-  повтором, `scripts/startup_time.py`): **20,71 с; 6,31 с; 6,33 с. Медіана 6,33 с.**
+  повтором, `scripts/startup_time.py`): **6,56 с; 6,63 с; 6,73 с. Медіана 6,63 с.**
   Час складається з ініціалізації PostgreSQL на порожньому томі, проходження healthcheck-ів бази і сервісу та старту
   nginx (розбивку за складовими не знімали).
 
@@ -388,8 +388,8 @@ python loadgen/aggregate.py && python loadgen/calc.py
 
 | Задано, rps | Досягнуто, rps | p95, мс | Не-2xx |
 |---|---|---|---|
-| 500 | 499,9 | 1,44 | 0 |
-| 1000 | 999,9 | 1,75 | 0 |
+| 500 | 499,9 | 1,12 | 0 |
+| 1000 | 999,9 | 1,27 | 0 |
 
 Генератор тримає задану інтенсивність до 1000 rps, тож межі в таблиці нижче задає сервіс, а не генератор. При цьому
 на верхніх рівнях генератор працює одночасно зі стендом і конкурує з ним за ядра (див. розділ 0).
@@ -398,11 +398,11 @@ python loadgen/aggregate.py && python loadgen/calc.py
 
 | інстансів | задано, rps | досягнуто, rps | p50, мс | p95, мс | p99, мс | не-2xx, % |
 |---|---|---|---|---|---|---|
-| 1 | 10 | 10.0 | 3.4 | 6.0 | 9.9 | 0.00 |
-| 1 | 100 | 100.0 | 2.4 | 5.5 | 9.8 | 0.00 |
+| 1 | 10 | 10.0 | 3.5 | 5.7 | 8.5 | 0.00 |
+| 1 | 100 | 100.0 | 2.9 | 5.4 | 8.5 | 0.00 |
 | 1 | 500 | 0.0 | 30001.0 | 43500.1 | 44700.0 | 100.00 |
-| 2 | 10 | 10.0 | 3.4 | 6.2 | 9.2 | 0.00 |
-| 2 | 100 | 100.0 | 2.8 | 7.8 | 13.5 | 0.00 |
+| 2 | 10 | 10.0 | 3.6 | 5.9 | 10.7 | 0.00 |
+| 2 | 100 | 100.0 | 3.0 | 5.7 | 9.7 | 0.00 |
 | 2 | 500 | 12.8 | 30001.0 | 43500.1 | 44700.0 | 100.00 |
 
 Шість конфігурацій, яких вимагає завдання, це рядки з рівнями 10, 100 і 500 для одного і двох інстансів.
@@ -595,14 +595,14 @@ X = 3923.1 це 3113 мс. Саме тому генератор із фіксо�
 `GET /shifts?limit=5`
 → **200**
 ```json
-{"items":[{"doctor":"Watson","department":"surgery","shift_date":"2024-06-08","beginning_time":"14:38","duration_hours":7,"shift_type":"all-day","id":1},{"doctor":"Watson","department":"surgery","shift_date":"2024-05-16","beginning_time":"14:38","duration_hours":5,"shift_type":"all-day","id":2},{"doctor":"Watson","department":"surgery","shift_date":"2025-12-09","beginning_time":"14:38","duration_hours":10,"shift_type":"all-day","id":3},{"doctor":"Watson","department":"surgery","shift_date":"2025-04-13","beginning_time":"14:38","duration_hours":11,"shift_type":"all-day","id":4},{"doctor":"Watson","department":"surgery","shift_date":"2025-05-01","beginning_time":"14:38","duration_hours":4,"shift_type":"all-day","id":5}],"total":101,"limit":5,"offset":0}
+{"items":[{"doctor":"Tompson","department":"therapeutic","shift_date":"2025-10-09","beginning_time":"12:17","duration_hours":19,"shift_type":"day","id":1},{"doctor":"Peterson","department":"oncology","shift_date":"2025-08-23","beginning_time":"12:41","duration_hours":15,"shift_type":"day","id":2},{"doctor":"Smith","department":"therapeutic","shift_date":"2024-09-09","beginning_time":"14:27","duration_hours":16,"shift_type":"day","id":3},{"doctor":"Smith","department":"surgery","shift_date":"2025-03-30","beginning_time":"11:37","duration_hours":17,"shift_type":"day","id":4},{"doctor":"Tompson","department":"cardiology","shift_date":"2024-05-09","beginning_time":"03:29","duration_hours":15,"shift_type":"night","id":5}],"total":101,"limit":5,"offset":0}
 ```
 
 ### перелік з фільтром department
 `GET /shifts?department=surgery&limit=5`
 → **200**
 ```json
-{"items":[{"doctor":"Watson","department":"surgery","shift_date":"2024-06-08","beginning_time":"14:38","duration_hours":7,"shift_type":"all-day","id":1},{"doctor":"Watson","department":"surgery","shift_date":"2024-05-16","beginning_time":"14:38","duration_hours":5,"shift_type":"all-day","id":2},{"doctor":"Watson","department":"surgery","shift_date":"2025-12-09","beginning_time":"14:38","duration_hours":10,"shift_type":"all-day","id":3},{"doctor":"Watson","department":"surgery","shift_date":"2025-04-13","beginning_time":"14:38","duration_hours":11,"shift_type":"all-day","id":4},{"doctor":"Watson","department":"surgery","shift_date":"2025-05-01","beginning_time":"14:38","duration_hours":4,"shift_type":"all-day","id":5}],"total":100,"limit":5,"offset":0}
+{"items":[{"doctor":"Smith","department":"surgery","shift_date":"2025-03-30","beginning_time":"11:37","duration_hours":17,"shift_type":"day","id":4},{"doctor":"Smith","department":"surgery","shift_date":"2025-12-09","beginning_time":"21:31","duration_hours":11,"shift_type":"night","id":30},{"doctor":"Smith","department":"surgery","shift_date":"2025-03-22","beginning_time":"13:46","duration_hours":19,"shift_type":"day","id":33},{"doctor":"Peterson","department":"surgery","shift_date":"2025-11-23","beginning_time":"01:12","duration_hours":20,"shift_type":"night","id":35},{"doctor":"Peterson","department":"surgery","shift_date":"2026-03-21","beginning_time":"21:52","duration_hours":4,"shift_type":"night","id":37}],"total":23,"limit":5,"offset":0}
 ```
 
 ### 400: limit понад максимум
@@ -732,18 +732,18 @@ X = 3923.1 це 3113 мс. Саме тому генератор із фіксо�
 `docker compose ps --format table {{.Name}}	{{.Status}}	{{.Ports}}`
 
 ```
-NAME           STATUS                    PORTS
-shifts-db-1    Up 31 minutes (healthy)   5432/tcp
-shifts-lb-1    Up 5 minutes              0.0.0.0:18080->80/tcp, [::]:18080->80/tcp
-shifts-web-1   Up 31 minutes (healthy)   8000/tcp
-shifts-web-2   Up 31 minutes (healthy)   8000/tcp
+NAME           STATUS                        PORTS
+shifts-db-1    Up About a minute (healthy)   5432/tcp
+shifts-lb-1    Up 33 seconds                 0.0.0.0:18080->80/tcp, [::]:18080->80/tcp
+shifts-web-1   Up About a minute (healthy)   8000/tcp
+shifts-web-2   Up About a minute (healthy)   8000/tcp
 ```
 
 ## Розмір фінального образу
 `docker image inspect shifts:latest --format {{.Size}} байт`
 
 ```
-337754741 байт
+327498300 байт
 ```
 
 ## Шари образу
@@ -751,11 +751,11 @@ shifts-web-2   Up 31 minutes (healthy)   8000/tcp
 
 ```
 0B	CMD ["uvicorn" "app.main:app" "--host" "0.0.…
-0B	EXPOSE [8000/tcp]
+0B	EXPOSE 8000/tcp
 0B	USER 10001
 20.5kB	COPY app ./app # buildkit
 4.1kB	WORKDIR /srv
-110MB	COPY /opt/venv /opt/venv # buildkit
+101MB	COPY /opt/venv /opt/venv # buildkit
 41kB	RUN /bin/sh -c useradd --system --uid 10001 …
 13.5MB	RUN /bin/sh -c apt-get update && apt-get ins…
 0B	ENV PATH=/opt/venv/bin:/usr/local/bin:/usr/l…
