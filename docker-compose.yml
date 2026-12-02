@@ -90,3 +90,4 @@ networks:
 
 volumes:
   pgdata:
+  promdata:
