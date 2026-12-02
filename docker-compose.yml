@@ -28,8 +28,12 @@ services:
     image: shifts:latest
     environment:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      # варіант 21: розмір пулу 5, зʼєднань понад пул немає
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-5}
     expose:
       - "8000"
+     # запас часу на коректну зупинку: uvicorn дочікує запити в обробці
+    stop_grace_period: 30s
     depends_on:
       db:
         condition: service_healthy
@@ -50,6 +54,19 @@ services:
         limits:
           cpus: "1"
           memory: 768M
+    networks: [backend]
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=24h
+    ports:
+      - "${PROM_PORT:-19090}:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - promdata:/prometheus
     networks: [backend]
 
   lb:
