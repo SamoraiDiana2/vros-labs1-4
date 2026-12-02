@@ -80,3 +80,100 @@ Python (matplotlib потрібен тільки для діаграм).
 
 ## Базові команди
 Усе запускати з кореня репозиторію.
+
+### Підняти стенд
+
+```bash
+cp .env.example .env
+```
+
+У `.env` задати `POSTGRES_PASSWORD`, далі:
+
+```bash
+docker compose up -d --build
+```
+
+Сервіс: `http://127.0.0.1:18080` (порт `LB_PORT`). Prometheus: `http://127.0.0.1:19090` (порт
+`PROM_PORT`). Порт публікує лише балансувальник — база і екземпляри `web` з хоста недоступні.
+
+### Кілька екземплярів
+
+```bash
+docker compose up -d --scale web=4
+```
+
+Якщо кількість екземплярів змінюють на **вже запущеному** стенді, потрібен ще
+`docker compose restart lb`: nginx розвʼязує імʼя `web` один раз при старті.
+
+### Корисні запити
+
+```bash
+curl http://127.0.0.1:18080/healthz
+```
+
+```bash
+curl http://127.0.0.1:18080/metrics
+```
+
+`/healthz` — готовність (503, поки база недоступна), `/livez` — живість процесу без звернення до
+бази, `/metrics` — метрики Prometheus, `/docs` — опис API.
+
+### Вимірювання ЛР1
+
+```bash
+python loadgen/run_series.py series --instances 1
+```
+
+```bash
+python loadgen/aggregate.py
+```
+
+### Вимірювання ЛР2
+
+```bash
+python -m loadgen.step --path /noop --out results/lab2/noop
+```
+
+```bash
+python -m loadgen.run_steps --instances 4 --max-rate 2797
+```
+
+```bash
+python scripts/lab2_tables.py
+```
+
+```bash
+python scripts/charts.py
+```
+
+Повний порядок з поясненнями — у [RUN-LAB2.md](RUN-LAB2.md).
+
+
+### Зупинка
+
+```bash
+docker compose down
+```
+
+Дані лишаються. Щоб прибрати разом із томами (база і дані Prometheus):
+
+```bash
+docker compose down -v
+```
+
+## Про порт 18080
+
+На Windows `localhost` розвʼязується і в `127.0.0.1`, і в `::1`, і зайнятим може бути лише один із
+них — тоді запити тихо йдуть на чужий сервер. Тому в `.env.example` узято непоширений порт, а всі
+скрипти звертаються явно до `127.0.0.1`. Перевірити зайнятість:
+
+```bash
+netstat -ano | findstr :18080
+```
+
+## Застереження до чисел
+
+Генератор, стенд і Prometheus працюють на одній машині й конкурують за ядра. У ЛР2 це вийшло
+основним висновком: вузьке місце — процесор хоста, і через це результати погано відтворюються між
+прогонами. Серію проведено чотири рази, усі результати наведені в розділі 7
+[REPORT-LAB2.md](REPORT-LAB2.md).
