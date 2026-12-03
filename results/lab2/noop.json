@@ -1,0 +1,149 @@
+{
+  "variant": 21,
+  "label": "G: noop",
+  "base": "http://127.0.0.1:18080",
+  "path": "/noop",
+  "procs": 1,
+  "profile": {
+    "warmup_s": 10.0,
+    "warmup_rate": 200.0,
+    "step_s": 20.0,
+    "rate0": 200.0,
+    "rate_step": 200.0,
+    "transient_s": 5.0,
+    "timeout_s": 5.0
+  },
+  "connections": {
+    "total": 1500,
+    "per_proc": [
+      1500
+    ],
+    "opened": 0
+  },
+  "statuses": {
+    "0": 14561
+  },
+  "max_rate_G": null,
+  "stop_reason": "two_low_steps",
+  "steps": [
+    {
+      "step": 0,
+      "target_rps": 200.0,
+      "window_s": [
+        15,
+        30
+      ],
+      "achieved_rps": 0.0,
+      "achieved_sd": 0.0,
+      "sent_rps": 200.0,
+      "p50_ms": 0.7149231541561107,
+      "p95_ms": 1.2266420529732263,
+      "p99_ms": 1.6976969534679813,
+      "responses": 3000,
+      "non2xx": 3000,
+      "non2xx_share": 1.0,
+      "connerr": 3000,
+      "g3_buckets_le": {
+        "1": 2236,
+        "2": 2976,
+        "4": 2999,
+        "8": 3000,
+        "16": 3000,
+        "32": 3000,
+        "64": 3000,
+        "128": 3000,
+        "256": 3000,
+        "512": 3000,
+        "1024": 3000
+      },
+      "g3_total": 3000,
+      "m4_threshold_ms": 2,
+      "m4_within_count": 2976,
+      "m4_share": 0.992,
+      "m4_share_percent": 99.2
+    },
+    {
+      "step": 1,
+      "target_rps": 400.0,
+      "window_s": [
+        35,
+        50
+      ],
+      "achieved_rps": 0.0,
+      "achieved_sd": 0.0,
+      "sent_rps": 400.0,
+      "p50_ms": 0.6872836536757632,
+      "p95_ms": 1.1855765540431662,
+      "p99_ms": 1.5380964929615024,
+      "responses": 6000,
+      "non2xx": 6000,
+      "non2xx_share": 1.0,
+      "connerr": 6000,
+      "g3_buckets_le": {
+        "1": 4683,
+        "2": 5968,
+        "4": 5998,
+        "8": 6000,
+        "16": 6000,
+        "32": 6000,
+        "64": 6000,
+        "128": 6000,
+        "256": 6000,
+        "512": 6000,
+        "1024": 6000
+      },
+      "g3_total": 6000,
+      "m4_threshold_ms": 2,
+      "m4_within_count": 5968,
+      "m4_share": 0.994667,
+      "m4_share_percent": 99.47
+    }
+  ],
+  "m4": {
+    "buckets_g3_ms": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "baseline_p99_ms": 1.6976969534679813,
+    "threshold_ms": 2,
+    "curve": [
+      {
+        "step": 0,
+        "target_rps": 200.0,
+        "achieved_rps": 0.0,
+        "m4_share": 0.992,
+        "m4_share_percent": 99.2
+      },
+      {
+        "step": 1,
+        "target_rps": 400.0,
+        "achieved_rps": 0.0,
+        "m4_share": 0.994667,
+        "m4_share_percent": 99.47
+      }
+    ]
+  },
+  "X": 0.0,
+  "X_sd": 0.0,
+  "X_step": 0,
+  "X_target_rps": 200.0,
+  "X_p50_ms": 0.7149231541561107,
+  "X_p95_ms": 1.2266420529732263,
+  "X_p99_ms": 1.6976969534679813,
+  "X_non2xx_share": 1.0,
+  "X_held": false,
+  "peak_achieved_rps": 0.0,
+  "peak_step": 0,
+  "last_step_held": false,
+  "start_wall": 1796237893.3511343,
+  "started_at": "2026-12-02T18:58:13"
+}

@@ -40,7 +40,7 @@ docker compose up -d --scale web=2 --wait; docker compose restart lb
 
 ```powershell
 docker compose up -d --scale web=1 --wait; docker compose restart lb
-.\.venv\Scripts\python.exe -m loadgen.step --path /noop --out results/lab2/noop --label "G: /noop"
+.\.venv\Scripts\python.exe -m loadgen.step --path /noop --out results/lab2/noop --label "G: /noop"./
 ```
 
 `G` це `X` у `results/lab2/noop.json`: автоматика видала **2797 rps** (сходинка 2800 rps).
