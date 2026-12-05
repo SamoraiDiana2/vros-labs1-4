@@ -56,7 +56,7 @@ def select_m4_threshold_ms(baseline_p99_ms):
 
 
 def configure(step_s=None, transient_s=None, rate0=None, rate_step=None,
-              warmup_s=None, warmup_rate=None, conns=None):
+              warmup_s=None, warmup_rate=None, conns=None, req_per_conn=None):
     """Задає профіль прогону. Викликається оркестратором лабораторної роботи до run().
 
     Значення дублюються у змінні середовища: робочі процеси генератора на Windows

@@ -1,6 +1,6 @@
 {
   "variant": 21,
-  "label": "G: noop",
+  "label": "G: /noop",
   "base": "http://127.0.0.1:18080",
   "path": "/noop",
   "procs": 1,
@@ -21,7 +21,7 @@
     "opened": 0
   },
   "statuses": {
-    "0": 14561
+    "0": 14557
   },
   "max_rate_G": null,
   "stop_reason": "two_low_steps",
@@ -36,17 +36,17 @@
       "achieved_rps": 0.0,
       "achieved_sd": 0.0,
       "sent_rps": 200.0,
-      "p50_ms": 0.7149231541561107,
-      "p95_ms": 1.2266420529732263,
-      "p99_ms": 1.6976969534679813,
+      "p50_ms": 0.8399287093787677,
+      "p95_ms": 1.4212854593019137,
+      "p99_ms": 2.0865376194187917,
       "responses": 3000,
       "non2xx": 3000,
       "non2xx_share": 1.0,
       "connerr": 3000,
       "g3_buckets_le": {
-        "1": 2236,
-        "2": 2976,
-        "4": 2999,
+        "1": 1934,
+        "2": 2963,
+        "4": 2996,
         "8": 3000,
         "16": 3000,
         "32": 3000,
@@ -58,9 +58,9 @@
       },
       "g3_total": 3000,
       "m4_threshold_ms": 2,
-      "m4_within_count": 2976,
-      "m4_share": 0.992,
-      "m4_share_percent": 99.2
+      "m4_within_count": 2963,
+      "m4_share": 0.987667,
+      "m4_share_percent": 98.77
     },
     {
       "step": 1,
@@ -72,18 +72,18 @@
       "achieved_rps": 0.0,
       "achieved_sd": 0.0,
       "sent_rps": 400.0,
-      "p50_ms": 0.6872836536757632,
-      "p95_ms": 1.1855765540431662,
-      "p99_ms": 1.5380964929615024,
+      "p50_ms": 0.7540272092718681,
+      "p95_ms": 1.3909592093824585,
+      "p99_ms": 2.918355959255554,
       "responses": 6000,
       "non2xx": 6000,
       "non2xx_share": 1.0,
       "connerr": 6000,
       "g3_buckets_le": {
-        "1": 4683,
-        "2": 5968,
-        "4": 5998,
-        "8": 6000,
+        "1": 4269,
+        "2": 5863,
+        "4": 5972,
+        "8": 5995,
         "16": 6000,
         "32": 6000,
         "64": 6000,
@@ -94,9 +94,9 @@
       },
       "g3_total": 6000,
       "m4_threshold_ms": 2,
-      "m4_within_count": 5968,
-      "m4_share": 0.994667,
-      "m4_share_percent": 99.47
+      "m4_within_count": 5863,
+      "m4_share": 0.977167,
+      "m4_share_percent": 97.72
     }
   ],
   "m4": {
@@ -113,22 +113,22 @@
       512,
       1024
     ],
-    "baseline_p99_ms": 1.6976969534679813,
+    "baseline_p99_ms": 2.0865376194187917,
     "threshold_ms": 2,
     "curve": [
       {
         "step": 0,
         "target_rps": 200.0,
         "achieved_rps": 0.0,
-        "m4_share": 0.992,
-        "m4_share_percent": 99.2
+        "m4_share": 0.987667,
+        "m4_share_percent": 98.77
       },
       {
         "step": 1,
         "target_rps": 400.0,
         "achieved_rps": 0.0,
-        "m4_share": 0.994667,
-        "m4_share_percent": 99.47
+        "m4_share": 0.977167,
+        "m4_share_percent": 97.72
       }
     ]
   },
@@ -136,14 +136,14 @@
   "X_sd": 0.0,
   "X_step": 0,
   "X_target_rps": 200.0,
-  "X_p50_ms": 0.7149231541561107,
-  "X_p95_ms": 1.2266420529732263,
-  "X_p99_ms": 1.6976969534679813,
+  "X_p50_ms": 0.8399287093787677,
+  "X_p95_ms": 1.4212854593019137,
+  "X_p99_ms": 2.0865376194187917,
   "X_non2xx_share": 1.0,
   "X_held": false,
   "peak_achieved_rps": 0.0,
   "peak_step": 0,
   "last_step_held": false,
-  "start_wall": 1796237893.3511343,
-  "started_at": "2026-12-02T18:58:13"
+  "start_wall": 1796407632.0326762,
+  "started_at": "2026-12-04T18:07:12"
 }
