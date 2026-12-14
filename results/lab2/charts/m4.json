@@ -1,0 +1,38 @@
+{
+  "metric": "M4",
+  "buckets_g3_ms": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "baseline_p99_ms": 91.447,
+  "threshold_ms": 64,
+  "threshold_s": 0.064,
+  "curves": {
+    "N1": [
+      {
+        "target_rps": 200.0,
+        "m4_share_percent": 98.7,
+        "m4_share": 0.986996
+      },
+      {
+        "target_rps": 400.0,
+        "m4_share_percent": 89.286,
+        "m4_share": 0.892857
+      },
+      {
+        "target_rps": 600.0,
+        "m4_share_percent": 26.26,
+        "m4_share": 0.262596
+      }
+    ]
+  }
+}
