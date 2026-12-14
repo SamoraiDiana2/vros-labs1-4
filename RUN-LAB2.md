@@ -54,10 +54,10 @@ N = 1…4 межа ні в якому варіанті не вмикалась �
 записів, веде прогін, знімає `docker stats` і збирає метрики Prometheus за сходинками.
 
 ```powershell
-.\.venv\Scripts\python.exe -m loadgen.run_steps --instances 1 --max-rate 2797
-.\.venv\Scripts\python.exe -m loadgen.run_steps --instances 2 --max-rate 2797
-.\.venv\Scripts\python.exe -m loadgen.run_steps --instances 3 --max-rate 2797
-.\.venv\Scripts\python.exe -m loadgen.run_steps --instances 4 --max-rate 2797
+.\.venv\Scripts\python.exe -m loadgen.run_steps --instances 1 --max-rate 7993
+.\.venv\Scripts\python.exe -m loadgen.run_steps --instances 2 --max-rate 7993
+.\.venv\Scripts\python.exe -m loadgen.run_steps --instances 3 --max-rate 7993
+.\.venv\Scripts\python.exe -m loadgen.run_steps --instances 4 --max-rate 7993
 ```
 
 Кожен прогін дає `results/lab2/N<k>.json` (зведення, сходинки, метрики Prometheus, знімки
