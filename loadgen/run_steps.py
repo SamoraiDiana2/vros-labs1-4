@@ -52,7 +52,7 @@ def wait_ready(base, n, timeout=120.0):
         if len(pods) >= n:
             return sorted(pods)
         if not pods and not recreated and time.time() > deadline - timeout + 30:
-            print("порт не відповідає: пересоздаю балансувальник", flush=True)
+            print("порт не відповідає: перестворюю балансувальник", flush=True)
             sh("docker", "compose", "up", "-d", "--force-recreate", "lb", check=False)
             recreated = True
         time.sleep(0.3)
@@ -173,7 +173,7 @@ def main():
                                  formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--instances", type=int, required=True)
     ap.add_argument("--max-rate", type=float, default=None, help="межа генератора G")
-    ap.add_argument("--path", default="/donor-registry/{id}")
+    ap.add_argument("--path", default="/shifts/{id}")
     ap.add_argument("--out-dir", default="results/lab2")
     ap.add_argument("--name", default=None, help="імʼя файлів; типово N<instances>")
     ap.add_argument("--procs", type=int, default=None)
