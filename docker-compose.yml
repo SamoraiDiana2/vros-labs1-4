@@ -32,7 +32,7 @@ services:
       DB_POOL_SIZE: ${DB_POOL_SIZE:-5}
     expose:
       - "8000"
-     # запас часу на коректну зупинку: uvicorn дочікує запити в обробці
+    # запас часу на коректну зупинку: uvicorn дочікує запити в обробці
     stop_grace_period: 30s
     depends_on:
       db:
@@ -71,6 +71,7 @@ services:
 
   lb:
     image: nginx:1.27-alpine
+    restart: unless-stopped
     ports:
       - "${LB_PORT:-8080}:80"
     volumes:
@@ -78,6 +79,12 @@ services:
     depends_on:
       web:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:80/healthz || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+      start_period: 2s
     logging:
       driver: json-file
       options:
