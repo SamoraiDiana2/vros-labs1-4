@@ -1,0 +1,27 @@
+{
+  "victim": "a7f726bd40e6681c5544055523a324aaaed58f659a152784a06da911742ebaa4",
+  "stopped_at_run_s": 30.693510055541992,
+  "window_run_s": [
+    20.693510055541992,
+    40.69351005554199
+  ],
+  "exit_code": 0,
+  "stop_took_s": 0.5587625503540039,
+  "non2xx_in_window": 2,
+  "connerr_in_window": 2,
+  "bad_seconds": [
+    {
+      "t_s": 37.0,
+      "non2xx": 1,
+      "connerr": 1
+    },
+    {
+      "t_s": 40.0,
+      "non2xx": 1,
+      "connerr": 1
+    }
+  ],
+  "passed": false,
+  "achieved_rps": 199.83636363636364,
+  "target_rps": 200.0
+}

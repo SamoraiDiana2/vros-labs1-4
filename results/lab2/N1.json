@@ -18,14 +18,14 @@
     "per_proc": [
       1500
     ],
-    "opened": 9343
+    "opened": 11077
   },
   "statuses": {
-    "200": 8367,
-    "0": 194,
-    "500": 214,
-    "502": 8868,
-    "-1": 9116
+    "200": 6054,
+    "502": 9379,
+    "-1": 10820,
+    "500": 257,
+    "0": 253
   },
   "max_rate_G": 7993.0,
   "stop_reason": "two_low_steps",
@@ -37,34 +37,34 @@
         15,
         30
       ],
-      "achieved_rps": 199.93333333333334,
-      "achieved_sd": 8.327807691846694,
+      "achieved_rps": 200.0,
+      "achieved_sd": 0.7559289460184545,
       "sent_rps": 200.0,
-      "p50_ms": 2.810921039889891,
-      "p95_ms": 10.039053689969897,
-      "p99_ms": 91.44687984006354,
+      "p50_ms": 3.2443855382018327,
+      "p95_ms": 13.50455898820684,
+      "p99_ms": 42.77986888862299,
       "responses": 3000,
-      "non2xx": 1,
-      "non2xx_share": 0.0003333333333333333,
-      "connerr": 1,
+      "non2xx": 0,
+      "non2xx_share": 0.0,
+      "connerr": 0,
       "g3_buckets_le": {
         "1": 0,
-        "2": 17,
-        "4": 2618,
-        "8": 2827,
-        "16": 2882,
-        "32": 2924,
-        "64": 2952,
-        "128": 2989,
+        "2": 0,
+        "4": 2351,
+        "8": 2719,
+        "16": 2880,
+        "32": 2942,
+        "64": 2991,
+        "128": 3000,
         "256": 3000,
         "512": 3000,
         "1024": 3000
       },
       "g3_total": 3000,
-      "m4_threshold_ms": 64,
-      "m4_within_count": 2952,
-      "m4_share": 0.984,
-      "m4_share_percent": 98.4
+      "m4_threshold_ms": 32,
+      "m4_within_count": 2942,
+      "m4_share": 0.980667,
+      "m4_share_percent": 98.07
     },
     {
       "step": 1,
@@ -73,34 +73,34 @@
         35,
         50
       ],
-      "achieved_rps": 24.733333333333334,
-      "achieved_sd": 93.33079928532754,
+      "achieved_rps": 0.0,
+      "achieved_sd": 0.0,
       "sent_rps": 400.0,
-      "p50_ms": 2.902052540086686,
-      "p95_ms": 5001.579778338792,
-      "p99_ms": 5003.413577038671,
-      "responses": 4779,
-      "non2xx": 4408,
-      "non2xx_share": 0.9223686963799959,
-      "connerr": 69,
+      "p50_ms": 5000.410261539074,
+      "p95_ms": 5002.957557638436,
+      "p99_ms": 5015.114163598001,
+      "responses": 5707,
+      "non2xx": 5707,
+      "non2xx_share": 1.0,
+      "connerr": 94,
       "g3_buckets_le": {
-        "1": 1272,
-        "2": 2234,
-        "4": 2451,
-        "8": 2492,
-        "16": 2549,
-        "32": 2605,
-        "64": 2662,
-        "128": 2685,
-        "256": 2697,
-        "512": 2708,
-        "1024": 2729
+        "1": 1366,
+        "2": 2525,
+        "4": 2580,
+        "8": 2589,
+        "16": 2593,
+        "32": 2593,
+        "64": 2593,
+        "128": 2593,
+        "256": 2605,
+        "512": 2619,
+        "1024": 2632
       },
-      "g3_total": 4779,
-      "m4_threshold_ms": 64,
-      "m4_within_count": 2662,
-      "m4_share": 0.55702,
-      "m4_share_percent": 55.7
+      "g3_total": 5707,
+      "m4_threshold_ms": 32,
+      "m4_within_count": 2593,
+      "m4_share": 0.454354,
+      "m4_share_percent": 45.44
     },
     {
       "step": 2,
@@ -112,31 +112,31 @@
       "achieved_rps": 0.0,
       "achieved_sd": 0.0,
       "sent_rps": 600.0,
-      "p50_ms": 1779.1671832059565,
-      "p95_ms": 5003.302579372733,
-      "p99_ms": 5008.275526839184,
+      "p50_ms": 2192.902978538257,
+      "p95_ms": 5005.1633633722795,
+      "p99_ms": 5013.227085072261,
       "responses": 8991,
       "non2xx": 8991,
       "non2xx_share": 1.0,
-      "connerr": 94,
+      "connerr": 117,
       "g3_buckets_le": {
-        "1": 1047,
-        "2": 2021,
-        "4": 2063,
-        "8": 2087,
-        "16": 2207,
-        "32": 2280,
-        "64": 2361,
-        "128": 2515,
-        "256": 2757,
-        "512": 3194,
-        "1024": 4023
+        "1": 779,
+        "2": 1552,
+        "4": 1610,
+        "8": 1660,
+        "16": 1817,
+        "32": 1919,
+        "64": 2053,
+        "128": 2271,
+        "256": 2652,
+        "512": 3090,
+        "1024": 3878
       },
       "g3_total": 8991,
-      "m4_threshold_ms": 64,
-      "m4_within_count": 2361,
-      "m4_share": 0.262596,
-      "m4_share_percent": 26.26
+      "m4_threshold_ms": 32,
+      "m4_within_count": 1919,
+      "m4_share": 0.213436,
+      "m4_share_percent": 21.34
     }
   ],
   "m4": {
@@ -153,1027 +153,1027 @@
       512,
       1024
     ],
-    "baseline_p99_ms": 91.44687984006354,
-    "threshold_ms": 64,
+    "baseline_p99_ms": 42.77986888862299,
+    "threshold_ms": 32,
     "curve": [
       {
         "step": 0,
         "target_rps": 200.0,
-        "achieved_rps": 199.93,
-        "m4_share": 0.984,
-        "m4_share_percent": 98.4
+        "achieved_rps": 200.0,
+        "m4_share": 0.980667,
+        "m4_share_percent": 98.07
       },
       {
         "step": 1,
         "target_rps": 400.0,
-        "achieved_rps": 24.73,
-        "m4_share": 0.55702,
-        "m4_share_percent": 55.7
+        "achieved_rps": 0.0,
+        "m4_share": 0.454354,
+        "m4_share_percent": 45.44
       },
       {
         "step": 2,
         "target_rps": 600.0,
         "achieved_rps": 0.0,
-        "m4_share": 0.262596,
-        "m4_share_percent": 26.26
+        "m4_share": 0.213436,
+        "m4_share_percent": 21.34
       }
     ]
   },
-  "X": 199.93333333333334,
-  "X_sd": 8.327807691846694,
+  "X": 200.0,
+  "X_sd": 0.7559289460184545,
   "X_step": 0,
   "X_target_rps": 200.0,
-  "X_p50_ms": 2.810921039889891,
-  "X_p95_ms": 10.039053689969897,
-  "X_p99_ms": 91.44687984006354,
-  "X_non2xx_share": 0.0003333333333333333,
+  "X_p50_ms": 3.2443855382018327,
+  "X_p95_ms": 13.50455898820684,
+  "X_p99_ms": 42.77986888862299,
+  "X_non2xx_share": 0.0,
   "X_held": true,
-  "peak_achieved_rps": 199.93333333333334,
+  "peak_achieved_rps": 200.0,
   "peak_step": 0,
   "last_step_held": false,
-  "start_wall": 1797269205.8580036,
-  "started_at": "2026-12-14T17:26:45",
+  "start_wall": 1797274765.5612085,
+  "started_at": "2026-12-14T18:59:25",
   "instances": 1,
   "pods": [
     ""
   ],
   "docker_stats": [
     {
-      "t": 1797269202.531347,
+      "t": 1797274762.2476928,
       "rows": [
         {
-          "BlockIO": "279kB / 0B",
-          "CPUPerc": "0.00%",
-          "Container": "0cf61e4fb5fefa16c17afccb3500cb71d15bf30a1423b17d1bf8b53af0b50527",
-          "ID": "0cf61e4fb5fe",
+          "BlockIO": "8.19kB / 0B",
+          "CPUPerc": "2.19%",
+          "Container": "c6b0330689d08286eef849f8c06c60eece5b7c2ab23fc94a8544d4d35b8a281f",
+          "ID": "c6b0330689d0",
           "MemPerc": "0.07%",
-          "MemUsage": "5.629MiB / 7.755GiB",
+          "MemUsage": "5.605MiB / 7.755GiB",
           "Name": "shifts-lb-1",
-          "NetIO": "113kB / 107kB",
+          "NetIO": "114kB / 108kB",
           "PIDs": "3"
         },
         {
-          "BlockIO": "57.1MB / 0B",
-          "CPUPerc": "0.10%",
-          "Container": "26f0904a42ff83eb1f323a26d4ca143fdeb4a48bf4554f039b83c34e0591b40d",
-          "ID": "26f0904a42ff",
-          "MemPerc": "10.56%",
-          "MemUsage": "81.09MiB / 768MiB",
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.11%",
+          "Container": "d1a5a16bf81e5a4f47c56dfb3d22594e2739df1ee754c43c899ecc9f140ae4ee",
+          "ID": "d1a5a16bf81e",
+          "MemPerc": "8.24%",
+          "MemUsage": "63.3MiB / 768MiB",
           "Name": "shifts-web-1",
-          "NetIO": "467kB / 1.76MB",
+          "NetIO": "499kB / 1.77MB",
           "PIDs": "7"
         },
         {
-          "BlockIO": "71.2MB / 59.5MB",
-          "CPUPerc": "3.54%",
-          "Container": "f100cf4123c4538ab7c76d9093505528483c0671e03ead516a91a5498177e09b",
-          "ID": "f100cf4123c4",
-          "MemPerc": "0.66%",
-          "MemUsage": "52.61MiB / 7.755GiB",
+          "BlockIO": "1.28MB / 57.3MB",
+          "CPUPerc": "0.50%",
+          "Container": "2b227008d1285bc15cb8106026d33d973810bb905324f6c9a56cd9a5b8388051",
+          "ID": "2b227008d128",
+          "MemPerc": "0.37%",
+          "MemUsage": "29.63MiB / 7.755GiB",
           "Name": "shifts-db-1",
-          "NetIO": "344kB / 298kB",
+          "NetIO": "624kB / 537kB",
           "PIDs": "8"
         },
         {
-          "BlockIO": "160MB / 1.39MB",
+          "BlockIO": "520kB / 1.63MB",
           "CPUPerc": "0.00%",
-          "Container": "052147290f6fc10494606a48e8fc4a6e903c5fe2bfe958e470e5ba36679e97cb",
-          "ID": "052147290f6f",
-          "MemPerc": "1.23%",
-          "MemUsage": "98.01MiB / 7.755GiB",
+          "Container": "b5fa45f78aea052a9ef8cf3f83db4ef6ce49ea5d21559bf63f0b47fd798490e1",
+          "ID": "b5fa45f78aea",
+          "MemPerc": "0.36%",
+          "MemUsage": "28.89MiB / 7.755GiB",
           "Name": "shifts-prometheus-1",
-          "NetIO": "1.42MB / 151kB",
+          "NetIO": "2.72MB / 274kB",
           "PIDs": "8"
         }
       ]
     },
     {
-      "t": 1797269206.8507714,
+      "t": 1797274766.347134,
       "rows": [
         {
-          "BlockIO": "279kB / 4.1kB",
-          "CPUPerc": "2.98%",
-          "Container": "0cf61e4fb5fefa16c17afccb3500cb71d15bf30a1423b17d1bf8b53af0b50527",
-          "ID": "0cf61e4fb5fe",
+          "BlockIO": "8.19kB / 4.1kB",
+          "CPUPerc": "3.49%",
+          "Container": "c6b0330689d08286eef849f8c06c60eece5b7c2ab23fc94a8544d4d35b8a281f",
+          "ID": "c6b0330689d0",
           "MemPerc": "0.07%",
-          "MemUsage": "5.723MiB / 7.755GiB",
+          "MemUsage": "5.688MiB / 7.755GiB",
           "Name": "shifts-lb-1",
-          "NetIO": "352kB / 378kB",
+          "NetIO": "330kB / 353kB",
           "PIDs": "3"
         },
         {
-          "BlockIO": "57.1MB / 0B",
-          "CPUPerc": "43.08%",
-          "Container": "26f0904a42ff83eb1f323a26d4ca143fdeb4a48bf4554f039b83c34e0591b40d",
-          "ID": "26f0904a42ff",
-          "MemPerc": "11.19%",
-          "MemUsage": "85.93MiB / 768MiB",
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "43.00%",
+          "Container": "d1a5a16bf81e5a4f47c56dfb3d22594e2739df1ee754c43c899ecc9f140ae4ee",
+          "ID": "d1a5a16bf81e",
+          "MemPerc": "8.42%",
+          "MemUsage": "64.65MiB / 768MiB",
           "Name": "shifts-web-1",
-          "NetIO": "1.01MB / 2.37MB",
-          "PIDs": "25"
+          "NetIO": "1.01MB / 2.34MB",
+          "PIDs": "18"
         },
         {
-          "BlockIO": "71.2MB / 59.6MB",
-          "CPUPerc": "10.60%",
-          "Container": "f100cf4123c4538ab7c76d9093505528483c0671e03ead516a91a5498177e09b",
-          "ID": "f100cf4123c4",
-          "MemPerc": "0.73%",
-          "MemUsage": "57.75MiB / 7.755GiB",
+          "BlockIO": "1.28MB / 57.5MB",
+          "CPUPerc": "8.16%",
+          "Container": "2b227008d1285bc15cb8106026d33d973810bb905324f6c9a56cd9a5b8388051",
+          "ID": "2b227008d128",
+          "MemPerc": "0.44%",
+          "MemUsage": "34.79MiB / 7.755GiB",
           "Name": "shifts-db-1",
-          "NetIO": "677kB / 688kB",
+          "NetIO": "937kB / 903kB",
           "PIDs": "11"
         },
         {
-          "BlockIO": "160MB / 1.4MB",
-          "CPUPerc": "0.65%",
-          "Container": "052147290f6fc10494606a48e8fc4a6e903c5fe2bfe958e470e5ba36679e97cb",
-          "ID": "052147290f6f",
-          "MemPerc": "1.23%",
-          "MemUsage": "98.01MiB / 7.755GiB",
-          "Name": "shifts-prometheus-1",
-          "NetIO": "1.42MB / 152kB",
-          "PIDs": "8"
-        }
-      ]
-    },
-    {
-      "t": 1797269210.9799385,
-      "rows": [
-        {
-          "BlockIO": "279kB / 4.1kB",
-          "CPUPerc": "5.87%",
-          "Container": "0cf61e4fb5fefa16c17afccb3500cb71d15bf30a1423b17d1bf8b53af0b50527",
-          "ID": "0cf61e4fb5fe",
-          "MemPerc": "0.07%",
-          "MemUsage": "5.922MiB / 7.755GiB",
-          "Name": "shifts-lb-1",
-          "NetIO": "958kB / 1.07MB",
-          "PIDs": "3"
-        },
-        {
-          "BlockIO": "57.1MB / 0B",
-          "CPUPerc": "39.65%",
-          "Container": "26f0904a42ff83eb1f323a26d4ca143fdeb4a48bf4554f039b83c34e0591b40d",
-          "ID": "26f0904a42ff",
-          "MemPerc": "11.13%",
-          "MemUsage": "85.5MiB / 768MiB",
-          "Name": "shifts-web-1",
-          "NetIO": "1.77MB / 3.22MB",
-          "PIDs": "48"
-        },
-        {
-          "BlockIO": "71.2MB / 59.6MB",
-          "CPUPerc": "10.70%",
-          "Container": "f100cf4123c4538ab7c76d9093505528483c0671e03ead516a91a5498177e09b",
-          "ID": "f100cf4123c4",
-          "MemPerc": "0.73%",
-          "MemUsage": "57.75MiB / 7.755GiB",
-          "Name": "shifts-db-1",
-          "NetIO": "1.14MB / 1.23MB",
-          "PIDs": "11"
-        },
-        {
-          "BlockIO": "160MB / 1.4MB",
-          "CPUPerc": "0.01%",
-          "Container": "052147290f6fc10494606a48e8fc4a6e903c5fe2bfe958e470e5ba36679e97cb",
-          "ID": "052147290f6f",
-          "MemPerc": "1.23%",
-          "MemUsage": "98.03MiB / 7.755GiB",
-          "Name": "shifts-prometheus-1",
-          "NetIO": "1.43MB / 152kB",
-          "PIDs": "8"
-        }
-      ]
-    },
-    {
-      "t": 1797269215.29559,
-      "rows": [
-        {
-          "BlockIO": "279kB / 4.1kB",
-          "CPUPerc": "3.10%",
-          "Container": "0cf61e4fb5fefa16c17afccb3500cb71d15bf30a1423b17d1bf8b53af0b50527",
-          "ID": "0cf61e4fb5fe",
-          "MemPerc": "0.07%",
-          "MemUsage": "5.75MiB / 7.755GiB",
-          "Name": "shifts-lb-1",
-          "NetIO": "1.41MB / 1.59MB",
-          "PIDs": "3"
-        },
-        {
-          "BlockIO": "57.1MB / 0B",
-          "CPUPerc": "39.71%",
-          "Container": "26f0904a42ff83eb1f323a26d4ca143fdeb4a48bf4554f039b83c34e0591b40d",
-          "ID": "26f0904a42ff",
-          "MemPerc": "11.17%",
-          "MemUsage": "85.76MiB / 768MiB",
-          "Name": "shifts-web-1",
-          "NetIO": "2.49MB / 4.01MB",
-          "PIDs": "48"
-        },
-        {
-          "BlockIO": "71.2MB / 59.6MB",
-          "CPUPerc": "10.47%",
-          "Container": "f100cf4123c4538ab7c76d9093505528483c0671e03ead516a91a5498177e09b",
-          "ID": "f100cf4123c4",
-          "MemPerc": "0.73%",
-          "MemUsage": "57.75MiB / 7.755GiB",
-          "Name": "shifts-db-1",
-          "NetIO": "1.57MB / 1.74MB",
-          "PIDs": "11"
-        },
-        {
-          "BlockIO": "160MB / 1.41MB",
+          "BlockIO": "520kB / 1.65MB",
           "CPUPerc": "0.00%",
-          "Container": "052147290f6fc10494606a48e8fc4a6e903c5fe2bfe958e470e5ba36679e97cb",
-          "ID": "052147290f6f",
-          "MemPerc": "1.23%",
-          "MemUsage": "98.03MiB / 7.755GiB",
+          "Container": "b5fa45f78aea052a9ef8cf3f83db4ef6ce49ea5d21559bf63f0b47fd798490e1",
+          "ID": "b5fa45f78aea",
+          "MemPerc": "0.36%",
+          "MemUsage": "28.89MiB / 7.755GiB",
           "Name": "shifts-prometheus-1",
-          "NetIO": "1.44MB / 153kB",
+          "NetIO": "2.73MB / 275kB",
           "PIDs": "8"
         }
       ]
     },
     {
-      "t": 1797269219.3789074,
+      "t": 1797274770.4835908,
       "rows": [
         {
-          "BlockIO": "279kB / 4.1kB",
-          "CPUPerc": "2.97%",
-          "Container": "0cf61e4fb5fefa16c17afccb3500cb71d15bf30a1423b17d1bf8b53af0b50527",
-          "ID": "0cf61e4fb5fe",
-          "MemPerc": "0.08%",
-          "MemUsage": "6.008MiB / 7.755GiB",
-          "Name": "shifts-lb-1",
-          "NetIO": "1.76MB / 1.98MB",
-          "PIDs": "3"
-        },
-        {
-          "BlockIO": "57.1MB / 0B",
-          "CPUPerc": "41.04%",
-          "Container": "26f0904a42ff83eb1f323a26d4ca143fdeb4a48bf4554f039b83c34e0591b40d",
-          "ID": "26f0904a42ff",
-          "MemPerc": "10.92%",
-          "MemUsage": "83.85MiB / 768MiB",
-          "Name": "shifts-web-1",
-          "NetIO": "3.2MB / 4.81MB",
-          "PIDs": "17"
-        },
-        {
-          "BlockIO": "71.2MB / 59.6MB",
-          "CPUPerc": "10.78%",
-          "Container": "f100cf4123c4538ab7c76d9093505528483c0671e03ead516a91a5498177e09b",
-          "ID": "f100cf4123c4",
-          "MemPerc": "0.73%",
-          "MemUsage": "57.77MiB / 7.755GiB",
-          "Name": "shifts-db-1",
-          "NetIO": "2.01MB / 2.25MB",
-          "PIDs": "11"
-        },
-        {
-          "BlockIO": "160MB / 1.42MB",
-          "CPUPerc": "0.00%",
-          "Container": "052147290f6fc10494606a48e8fc4a6e903c5fe2bfe958e470e5ba36679e97cb",
-          "ID": "052147290f6f",
-          "MemPerc": "1.23%",
-          "MemUsage": "98.03MiB / 7.755GiB",
-          "Name": "shifts-prometheus-1",
-          "NetIO": "1.45MB / 154kB",
-          "PIDs": "8"
-        }
-      ]
-    },
-    {
-      "t": 1797269223.4948032,
-      "rows": [
-        {
-          "BlockIO": "279kB / 4.1kB",
-          "CPUPerc": "6.06%",
-          "Container": "0cf61e4fb5fefa16c17afccb3500cb71d15bf30a1423b17d1bf8b53af0b50527",
-          "ID": "0cf61e4fb5fe",
+          "BlockIO": "8.19kB / 4.1kB",
+          "CPUPerc": "6.82%",
+          "Container": "c6b0330689d08286eef849f8c06c60eece5b7c2ab23fc94a8544d4d35b8a281f",
+          "ID": "c6b0330689d0",
           "MemPerc": "0.07%",
-          "MemUsage": "5.781MiB / 7.755GiB",
+          "MemUsage": "5.914MiB / 7.755GiB",
           "Name": "shifts-lb-1",
-          "NetIO": "2.33MB / 2.63MB",
+          "NetIO": "901kB / 1MB",
           "PIDs": "3"
         },
         {
-          "BlockIO": "57.1MB / 0B",
-          "CPUPerc": "43.06%",
-          "Container": "26f0904a42ff83eb1f323a26d4ca143fdeb4a48bf4554f039b83c34e0591b40d",
-          "ID": "26f0904a42ff",
-          "MemPerc": "10.92%",
-          "MemUsage": "83.87MiB / 768MiB",
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "49.00%",
+          "Container": "d1a5a16bf81e5a4f47c56dfb3d22594e2739df1ee754c43c899ecc9f140ae4ee",
+          "ID": "d1a5a16bf81e",
+          "MemPerc": "8.46%",
+          "MemUsage": "64.98MiB / 768MiB",
           "Name": "shifts-web-1",
-          "NetIO": "3.74MB / 5.4MB",
-          "PIDs": "17"
+          "NetIO": "1.73MB / 3.14MB",
+          "PIDs": "18"
         },
         {
-          "BlockIO": "71.2MB / 59.6MB",
-          "CPUPerc": "10.84%",
-          "Container": "f100cf4123c4538ab7c76d9093505528483c0671e03ead516a91a5498177e09b",
-          "ID": "f100cf4123c4",
-          "MemPerc": "0.73%",
-          "MemUsage": "57.75MiB / 7.755GiB",
+          "BlockIO": "1.28MB / 57.5MB",
+          "CPUPerc": "8.75%",
+          "Container": "2b227008d1285bc15cb8106026d33d973810bb905324f6c9a56cd9a5b8388051",
+          "ID": "2b227008d128",
+          "MemPerc": "0.44%",
+          "MemUsage": "34.8MiB / 7.755GiB",
           "Name": "shifts-db-1",
-          "NetIO": "2.45MB / 2.76MB",
+          "NetIO": "1.38MB / 1.42MB",
           "PIDs": "11"
         },
         {
-          "BlockIO": "160MB / 1.42MB",
+          "BlockIO": "520kB / 1.65MB",
+          "CPUPerc": "0.15%",
+          "Container": "b5fa45f78aea052a9ef8cf3f83db4ef6ce49ea5d21559bf63f0b47fd798490e1",
+          "ID": "b5fa45f78aea",
+          "MemPerc": "0.36%",
+          "MemUsage": "28.89MiB / 7.755GiB",
+          "Name": "shifts-prometheus-1",
+          "NetIO": "2.74MB / 276kB",
+          "PIDs": "8"
+        }
+      ]
+    },
+    {
+      "t": 1797274774.6410291,
+      "rows": [
+        {
+          "BlockIO": "8.19kB / 4.1kB",
+          "CPUPerc": "3.56%",
+          "Container": "c6b0330689d08286eef849f8c06c60eece5b7c2ab23fc94a8544d4d35b8a281f",
+          "ID": "c6b0330689d0",
+          "MemPerc": "0.07%",
+          "MemUsage": "5.727MiB / 7.755GiB",
+          "Name": "shifts-lb-1",
+          "NetIO": "1.37MB / 1.54MB",
+          "PIDs": "3"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "44.04%",
+          "Container": "d1a5a16bf81e5a4f47c56dfb3d22594e2739df1ee754c43c899ecc9f140ae4ee",
+          "ID": "d1a5a16bf81e",
+          "MemPerc": "8.49%",
+          "MemUsage": "65.2MiB / 768MiB",
+          "Name": "shifts-web-1",
+          "NetIO": "2.46MB / 3.95MB",
+          "PIDs": "22"
+        },
+        {
+          "BlockIO": "1.28MB / 57.5MB",
+          "CPUPerc": "12.59%",
+          "Container": "2b227008d1285bc15cb8106026d33d973810bb905324f6c9a56cd9a5b8388051",
+          "ID": "2b227008d128",
+          "MemPerc": "0.44%",
+          "MemUsage": "34.79MiB / 7.755GiB",
+          "Name": "shifts-db-1",
+          "NetIO": "1.72MB / 1.81MB",
+          "PIDs": "11"
+        },
+        {
+          "BlockIO": "520kB / 1.65MB",
+          "CPUPerc": "0.10%",
+          "Container": "b5fa45f78aea052a9ef8cf3f83db4ef6ce49ea5d21559bf63f0b47fd798490e1",
+          "ID": "b5fa45f78aea",
+          "MemPerc": "0.36%",
+          "MemUsage": "28.9MiB / 7.755GiB",
+          "Name": "shifts-prometheus-1",
+          "NetIO": "2.75MB / 276kB",
+          "PIDs": "8"
+        }
+      ]
+    },
+    {
+      "t": 1797274778.7928367,
+      "rows": [
+        {
+          "BlockIO": "8.19kB / 4.1kB",
+          "CPUPerc": "3.51%",
+          "Container": "c6b0330689d08286eef849f8c06c60eece5b7c2ab23fc94a8544d4d35b8a281f",
+          "ID": "c6b0330689d0",
+          "MemPerc": "0.07%",
+          "MemUsage": "5.676MiB / 7.755GiB",
+          "Name": "shifts-lb-1",
+          "NetIO": "1.83MB / 2.06MB",
+          "PIDs": "3"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "49.42%",
+          "Container": "d1a5a16bf81e5a4f47c56dfb3d22594e2739df1ee754c43c899ecc9f140ae4ee",
+          "ID": "d1a5a16bf81e",
+          "MemPerc": "8.49%",
+          "MemUsage": "65.2MiB / 768MiB",
+          "Name": "shifts-web-1",
+          "NetIO": "3MB / 4.54MB",
+          "PIDs": "22"
+        },
+        {
+          "BlockIO": "1.28MB / 57.5MB",
+          "CPUPerc": "8.38%",
+          "Container": "2b227008d1285bc15cb8106026d33d973810bb905324f6c9a56cd9a5b8388051",
+          "ID": "2b227008d128",
+          "MemPerc": "0.44%",
+          "MemUsage": "34.79MiB / 7.755GiB",
+          "Name": "shifts-db-1",
+          "NetIO": "2.26MB / 2.45MB",
+          "PIDs": "11"
+        },
+        {
+          "BlockIO": "520kB / 1.67MB",
           "CPUPerc": "0.08%",
-          "Container": "052147290f6fc10494606a48e8fc4a6e903c5fe2bfe958e470e5ba36679e97cb",
-          "ID": "052147290f6f",
-          "MemPerc": "1.23%",
-          "MemUsage": "98.03MiB / 7.755GiB",
+          "Container": "b5fa45f78aea052a9ef8cf3f83db4ef6ce49ea5d21559bf63f0b47fd798490e1",
+          "ID": "b5fa45f78aea",
+          "MemPerc": "0.36%",
+          "MemUsage": "28.9MiB / 7.755GiB",
           "Name": "shifts-prometheus-1",
-          "NetIO": "1.46MB / 154kB",
+          "NetIO": "2.76MB / 277kB",
           "PIDs": "8"
         }
       ]
     },
     {
-      "t": 1797269227.585578,
+      "t": 1797274782.8877246,
       "rows": [
         {
-          "BlockIO": "279kB / 4.1kB",
-          "CPUPerc": "6.08%",
-          "Container": "0cf61e4fb5fefa16c17afccb3500cb71d15bf30a1423b17d1bf8b53af0b50527",
-          "ID": "0cf61e4fb5fe",
+          "BlockIO": "8.19kB / 4.1kB",
+          "CPUPerc": "6.36%",
+          "Container": "c6b0330689d08286eef849f8c06c60eece5b7c2ab23fc94a8544d4d35b8a281f",
+          "ID": "c6b0330689d0",
           "MemPerc": "0.07%",
-          "MemUsage": "5.77MiB / 7.755GiB",
+          "MemUsage": "5.695MiB / 7.755GiB",
           "Name": "shifts-lb-1",
-          "NetIO": "2.67MB / 3.02MB",
+          "NetIO": "2.29MB / 2.58MB",
           "PIDs": "3"
         },
         {
-          "BlockIO": "57.1MB / 0B",
-          "CPUPerc": "39.16%",
-          "Container": "26f0904a42ff83eb1f323a26d4ca143fdeb4a48bf4554f039b83c34e0591b40d",
-          "ID": "26f0904a42ff",
-          "MemPerc": "10.92%",
-          "MemUsage": "83.89MiB / 768MiB",
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "51.18%",
+          "Container": "d1a5a16bf81e5a4f47c56dfb3d22594e2739df1ee754c43c899ecc9f140ae4ee",
+          "ID": "d1a5a16bf81e",
+          "MemPerc": "8.90%",
+          "MemUsage": "68.39MiB / 768MiB",
           "Name": "shifts-web-1",
-          "NetIO": "4.63MB / 6.39MB",
+          "NetIO": "3.71MB / 5.33MB",
+          "PIDs": "18"
+        },
+        {
+          "BlockIO": "1.28MB / 57.6MB",
+          "CPUPerc": "8.96%",
+          "Container": "2b227008d1285bc15cb8106026d33d973810bb905324f6c9a56cd9a5b8388051",
+          "ID": "2b227008d128",
+          "MemPerc": "0.44%",
+          "MemUsage": "34.82MiB / 7.755GiB",
+          "Name": "shifts-db-1",
+          "NetIO": "2.7MB / 2.96MB",
+          "PIDs": "11"
+        },
+        {
+          "BlockIO": "520kB / 1.67MB",
+          "CPUPerc": "0.06%",
+          "Container": "b5fa45f78aea052a9ef8cf3f83db4ef6ce49ea5d21559bf63f0b47fd798490e1",
+          "ID": "b5fa45f78aea",
+          "MemPerc": "0.36%",
+          "MemUsage": "28.9MiB / 7.755GiB",
+          "Name": "shifts-prometheus-1",
+          "NetIO": "2.76MB / 277kB",
+          "PIDs": "8"
+        }
+      ]
+    },
+    {
+      "t": 1797274786.986303,
+      "rows": [
+        {
+          "BlockIO": "8.19kB / 4.1kB",
+          "CPUPerc": "3.47%",
+          "Container": "c6b0330689d08286eef849f8c06c60eece5b7c2ab23fc94a8544d4d35b8a281f",
+          "ID": "c6b0330689d0",
+          "MemPerc": "0.07%",
+          "MemUsage": "5.695MiB / 7.755GiB",
+          "Name": "shifts-lb-1",
+          "NetIO": "2.75MB / 3.1MB",
+          "PIDs": "3"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "45.26%",
+          "Container": "d1a5a16bf81e5a4f47c56dfb3d22594e2739df1ee754c43c899ecc9f140ae4ee",
+          "ID": "d1a5a16bf81e",
+          "MemPerc": "8.47%",
+          "MemUsage": "65.03MiB / 768MiB",
+          "Name": "shifts-web-1",
+          "NetIO": "4.43MB / 6.13MB",
           "PIDs": "17"
         },
         {
-          "BlockIO": "71.2MB / 59.6MB",
-          "CPUPerc": "10.58%",
-          "Container": "f100cf4123c4538ab7c76d9093505528483c0671e03ead516a91a5498177e09b",
-          "ID": "f100cf4123c4",
-          "MemPerc": "0.73%",
-          "MemUsage": "57.75MiB / 7.755GiB",
+          "BlockIO": "1.28MB / 57.6MB",
+          "CPUPerc": "8.50%",
+          "Container": "2b227008d1285bc15cb8106026d33d973810bb905324f6c9a56cd9a5b8388051",
+          "ID": "2b227008d128",
+          "MemPerc": "0.44%",
+          "MemUsage": "34.8MiB / 7.755GiB",
           "Name": "shifts-db-1",
-          "NetIO": "2.88MB / 3.27MB",
+          "NetIO": "3.14MB / 3.47MB",
           "PIDs": "11"
         },
         {
-          "BlockIO": "160MB / 1.43MB",
+          "BlockIO": "520kB / 1.68MB",
           "CPUPerc": "0.00%",
-          "Container": "052147290f6fc10494606a48e8fc4a6e903c5fe2bfe958e470e5ba36679e97cb",
-          "ID": "052147290f6f",
-          "MemPerc": "1.23%",
-          "MemUsage": "98.03MiB / 7.755GiB",
+          "Container": "b5fa45f78aea052a9ef8cf3f83db4ef6ce49ea5d21559bf63f0b47fd798490e1",
+          "ID": "b5fa45f78aea",
+          "MemPerc": "0.36%",
+          "MemUsage": "28.9MiB / 7.755GiB",
           "Name": "shifts-prometheus-1",
-          "NetIO": "1.46MB / 154kB",
+          "NetIO": "2.76MB / 277kB",
           "PIDs": "8"
         }
       ]
     },
     {
-      "t": 1797269231.6858249,
+      "t": 1797274791.1131902,
       "rows": [
         {
-          "BlockIO": "279kB / 4.1kB",
-          "CPUPerc": "2.94%",
-          "Container": "0cf61e4fb5fefa16c17afccb3500cb71d15bf30a1423b17d1bf8b53af0b50527",
-          "ID": "0cf61e4fb5fe",
+          "BlockIO": "8.19kB / 4.1kB",
+          "CPUPerc": "3.34%",
+          "Container": "c6b0330689d08286eef849f8c06c60eece5b7c2ab23fc94a8544d4d35b8a281f",
+          "ID": "c6b0330689d0",
           "MemPerc": "0.07%",
-          "MemUsage": "5.855MiB / 7.755GiB",
+          "MemUsage": "5.742MiB / 7.755GiB",
           "Name": "shifts-lb-1",
-          "NetIO": "3.25MB / 3.69MB",
+          "NetIO": "3.21MB / 3.63MB",
           "PIDs": "3"
         },
         {
-          "BlockIO": "57.1MB / 0B",
-          "CPUPerc": "39.10%",
-          "Container": "26f0904a42ff83eb1f323a26d4ca143fdeb4a48bf4554f039b83c34e0591b40d",
-          "ID": "26f0904a42ff",
-          "MemPerc": "11.06%",
-          "MemUsage": "84.95MiB / 768MiB",
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "47.39%",
+          "Container": "d1a5a16bf81e5a4f47c56dfb3d22594e2739df1ee754c43c899ecc9f140ae4ee",
+          "ID": "d1a5a16bf81e",
+          "MemPerc": "8.53%",
+          "MemUsage": "65.5MiB / 768MiB",
           "Name": "shifts-web-1",
-          "NetIO": "5.36MB / 7.2MB",
-          "PIDs": "35"
+          "NetIO": "5.33MB / 7.12MB",
+          "PIDs": "23"
         },
         {
-          "BlockIO": "71.2MB / 59.6MB",
-          "CPUPerc": "7.54%",
-          "Container": "f100cf4123c4538ab7c76d9093505528483c0671e03ead516a91a5498177e09b",
-          "ID": "f100cf4123c4",
-          "MemPerc": "0.73%",
-          "MemUsage": "57.75MiB / 7.755GiB",
+          "BlockIO": "1.28MB / 57.6MB",
+          "CPUPerc": "8.25%",
+          "Container": "2b227008d1285bc15cb8106026d33d973810bb905324f6c9a56cd9a5b8388051",
+          "ID": "2b227008d128",
+          "MemPerc": "0.44%",
+          "MemUsage": "34.81MiB / 7.755GiB",
           "Name": "shifts-db-1",
-          "NetIO": "3.22MB / 3.66MB",
+          "NetIO": "3.57MB / 3.98MB",
           "PIDs": "11"
         },
         {
-          "BlockIO": "160MB / 1.43MB",
-          "CPUPerc": "0.53%",
-          "Container": "052147290f6fc10494606a48e8fc4a6e903c5fe2bfe958e470e5ba36679e97cb",
-          "ID": "052147290f6f",
-          "MemPerc": "1.23%",
-          "MemUsage": "98.03MiB / 7.755GiB",
+          "BlockIO": "520kB / 1.68MB",
+          "CPUPerc": "0.68%",
+          "Container": "b5fa45f78aea052a9ef8cf3f83db4ef6ce49ea5d21559bf63f0b47fd798490e1",
+          "ID": "b5fa45f78aea",
+          "MemPerc": "0.36%",
+          "MemUsage": "28.9MiB / 7.755GiB",
           "Name": "shifts-prometheus-1",
-          "NetIO": "1.47MB / 155kB",
+          "NetIO": "2.77MB / 278kB",
           "PIDs": "8"
         }
       ]
     },
     {
-      "t": 1797269235.849828,
+      "t": 1797274795.2433527,
       "rows": [
         {
-          "BlockIO": "279kB / 4.1kB",
-          "CPUPerc": "8.66%",
-          "Container": "0cf61e4fb5fefa16c17afccb3500cb71d15bf30a1423b17d1bf8b53af0b50527",
-          "ID": "0cf61e4fb5fe",
-          "MemPerc": "0.08%",
-          "MemUsage": "6.055MiB / 7.755GiB",
+          "BlockIO": "8.19kB / 4.1kB",
+          "CPUPerc": "8.05%",
+          "Container": "c6b0330689d08286eef849f8c06c60eece5b7c2ab23fc94a8544d4d35b8a281f",
+          "ID": "c6b0330689d0",
+          "MemPerc": "0.20%",
+          "MemUsage": "16.26MiB / 7.755GiB",
           "Name": "shifts-lb-1",
-          "NetIO": "3.96MB / 4.49MB",
+          "NetIO": "3.76MB / 4.26MB",
           "PIDs": "3"
         },
         {
-          "BlockIO": "57.1MB / 0B",
-          "CPUPerc": "82.10%",
-          "Container": "26f0904a42ff83eb1f323a26d4ca143fdeb4a48bf4554f039b83c34e0591b40d",
-          "ID": "26f0904a42ff",
-          "MemPerc": "11.08%",
-          "MemUsage": "85.1MiB / 768MiB",
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "30.72%",
+          "Container": "d1a5a16bf81e5a4f47c56dfb3d22594e2739df1ee754c43c899ecc9f140ae4ee",
+          "ID": "d1a5a16bf81e",
+          "MemPerc": "12.35%",
+          "MemUsage": "94.88MiB / 768MiB",
           "Name": "shifts-web-1",
-          "NetIO": "6.44MB / 8.41MB",
-          "PIDs": "37"
+          "NetIO": "5.99MB / 7.73MB",
+          "PIDs": "48"
         },
         {
-          "BlockIO": "71.2MB / 59.6MB",
-          "CPUPerc": "16.78%",
-          "Container": "f100cf4123c4538ab7c76d9093505528483c0671e03ead516a91a5498177e09b",
-          "ID": "f100cf4123c4",
-          "MemPerc": "0.73%",
-          "MemUsage": "57.79MiB / 7.755GiB",
-          "Name": "shifts-db-1",
-          "NetIO": "3.99MB / 4.55MB",
-          "PIDs": "11"
-        },
-        {
-          "BlockIO": "160MB / 1.44MB",
+          "BlockIO": "1.28MB / 57.6MB",
           "CPUPerc": "0.00%",
-          "Container": "052147290f6fc10494606a48e8fc4a6e903c5fe2bfe958e470e5ba36679e97cb",
-          "ID": "052147290f6f",
-          "MemPerc": "1.23%",
-          "MemUsage": "98.03MiB / 7.755GiB",
-          "Name": "shifts-prometheus-1",
-          "NetIO": "1.48MB / 156kB",
-          "PIDs": "8"
-        }
-      ]
-    },
-    {
-      "t": 1797269239.9946122,
-      "rows": [
-        {
-          "BlockIO": "279kB / 4.1kB",
-          "CPUPerc": "5.27%",
-          "Container": "0cf61e4fb5fefa16c17afccb3500cb71d15bf30a1423b17d1bf8b53af0b50527",
-          "ID": "0cf61e4fb5fe",
-          "MemPerc": "0.10%",
-          "MemUsage": "7.727MiB / 7.755GiB",
-          "Name": "shifts-lb-1",
-          "NetIO": "4.89MB / 5.53MB",
-          "PIDs": "3"
-        },
-        {
-          "BlockIO": "57.1MB / 0B",
-          "CPUPerc": "91.54%",
-          "Container": "26f0904a42ff83eb1f323a26d4ca143fdeb4a48bf4554f039b83c34e0591b40d",
-          "ID": "26f0904a42ff",
-          "MemPerc": "11.09%",
-          "MemUsage": "85.14MiB / 768MiB",
-          "Name": "shifts-web-1",
-          "NetIO": "7.53MB / 9.63MB",
-          "PIDs": "37"
-        },
-        {
-          "BlockIO": "71.2MB / 59.6MB",
-          "CPUPerc": "13.47%",
-          "Container": "f100cf4123c4538ab7c76d9093505528483c0671e03ead516a91a5498177e09b",
-          "ID": "f100cf4123c4",
-          "MemPerc": "0.73%",
-          "MemUsage": "57.8MiB / 7.755GiB",
+          "Container": "2b227008d1285bc15cb8106026d33d973810bb905324f6c9a56cd9a5b8388051",
+          "ID": "2b227008d128",
+          "MemPerc": "0.44%",
+          "MemUsage": "34.86MiB / 7.755GiB",
           "Name": "shifts-db-1",
-          "NetIO": "4.81MB / 5.51MB",
+          "NetIO": "3.86MB / 4.31MB",
           "PIDs": "11"
         },
         {
-          "BlockIO": "160MB / 1.44MB",
-          "CPUPerc": "0.01%",
-          "Container": "052147290f6fc10494606a48e8fc4a6e903c5fe2bfe958e470e5ba36679e97cb",
-          "ID": "052147290f6f",
-          "MemPerc": "1.23%",
-          "MemUsage": "98.04MiB / 7.755GiB",
+          "BlockIO": "520kB / 1.68MB",
+          "CPUPerc": "0.00%",
+          "Container": "b5fa45f78aea052a9ef8cf3f83db4ef6ce49ea5d21559bf63f0b47fd798490e1",
+          "ID": "b5fa45f78aea",
+          "MemPerc": "0.36%",
+          "MemUsage": "28.9MiB / 7.755GiB",
           "Name": "shifts-prometheus-1",
-          "NetIO": "1.49MB / 156kB",
+          "NetIO": "2.78MB / 279kB",
           "PIDs": "8"
         }
       ]
     },
     {
-      "t": 1797269244.1060996,
+      "t": 1797274799.3324528,
       "rows": [
         {
-          "BlockIO": "279kB / 4.1kB",
-          "CPUPerc": "5.85%",
-          "Container": "0cf61e4fb5fefa16c17afccb3500cb71d15bf30a1423b17d1bf8b53af0b50527",
-          "ID": "0cf61e4fb5fe",
+          "BlockIO": "8.19kB / 4.1kB",
+          "CPUPerc": "8.05%",
+          "Container": "c6b0330689d08286eef849f8c06c60eece5b7c2ab23fc94a8544d4d35b8a281f",
+          "ID": "c6b0330689d0",
           "MemPerc": "0.28%",
-          "MemUsage": "22.03MiB / 7.755GiB",
+          "MemUsage": "22.14MiB / 7.755GiB",
           "Name": "shifts-lb-1",
-          "NetIO": "5.5MB / 6.46MB",
+          "NetIO": "4.41MB / 5.3MB",
           "PIDs": "3"
         },
         {
-          "BlockIO": "57.1MB / 0B",
-          "CPUPerc": "2.52%",
-          "Container": "26f0904a42ff83eb1f323a26d4ca143fdeb4a48bf4554f039b83c34e0591b40d",
-          "ID": "26f0904a42ff",
-          "MemPerc": "16.42%",
-          "MemUsage": "126.1MiB / 768MiB",
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "18.11%",
+          "Container": "d1a5a16bf81e5a4f47c56dfb3d22594e2739df1ee754c43c899ecc9f140ae4ee",
+          "ID": "d1a5a16bf81e",
+          "MemPerc": "15.48%",
+          "MemUsage": "118.9MiB / 768MiB",
           "Name": "shifts-web-1",
-          "NetIO": "8.33MB / 10.2MB",
+          "NetIO": "6.55MB / 8.04MB",
           "PIDs": "47"
         },
         {
-          "BlockIO": "71.2MB / 59.6MB",
-          "CPUPerc": "3.49%",
-          "Container": "f100cf4123c4538ab7c76d9093505528483c0671e03ead516a91a5498177e09b",
-          "ID": "f100cf4123c4",
-          "MemPerc": "0.73%",
-          "MemUsage": "57.77MiB / 7.755GiB",
+          "BlockIO": "1.28MB / 57.6MB",
+          "CPUPerc": "0.00%",
+          "Container": "2b227008d1285bc15cb8106026d33d973810bb905324f6c9a56cd9a5b8388051",
+          "ID": "2b227008d128",
+          "MemPerc": "0.44%",
+          "MemUsage": "34.86MiB / 7.755GiB",
           "Name": "shifts-db-1",
-          "NetIO": "4.81MB / 5.51MB",
+          "NetIO": "3.86MB / 4.31MB",
           "PIDs": "11"
         },
         {
-          "BlockIO": "160MB / 1.45MB",
-          "CPUPerc": "0.00%",
-          "Container": "052147290f6fc10494606a48e8fc4a6e903c5fe2bfe958e470e5ba36679e97cb",
-          "ID": "052147290f6f",
-          "MemPerc": "1.23%",
-          "MemUsage": "98.04MiB / 7.755GiB",
+          "BlockIO": "520kB / 1.68MB",
+          "CPUPerc": "0.02%",
+          "Container": "b5fa45f78aea052a9ef8cf3f83db4ef6ce49ea5d21559bf63f0b47fd798490e1",
+          "ID": "b5fa45f78aea",
+          "MemPerc": "0.36%",
+          "MemUsage": "28.9MiB / 7.755GiB",
           "Name": "shifts-prometheus-1",
-          "NetIO": "1.49MB / 156kB",
+          "NetIO": "2.78MB / 279kB",
           "PIDs": "8"
         }
       ]
     },
     {
-      "t": 1797269248.207668,
+      "t": 1797274803.425144,
       "rows": [
         {
-          "BlockIO": "279kB / 4.1kB",
-          "CPUPerc": "8.21%",
-          "Container": "0cf61e4fb5fefa16c17afccb3500cb71d15bf30a1423b17d1bf8b53af0b50527",
-          "ID": "0cf61e4fb5fe",
-          "MemPerc": "0.29%",
-          "MemUsage": "22.8MiB / 7.755GiB",
+          "BlockIO": "8.19kB / 4.1kB",
+          "CPUPerc": "5.93%",
+          "Container": "c6b0330689d08286eef849f8c06c60eece5b7c2ab23fc94a8544d4d35b8a281f",
+          "ID": "c6b0330689d0",
+          "MemPerc": "0.28%",
+          "MemUsage": "22.33MiB / 7.755GiB",
           "Name": "shifts-lb-1",
-          "NetIO": "6.33MB / 7.54MB",
+          "NetIO": "5.17MB / 6.41MB",
+          "PIDs": "3"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "2.57%",
+          "Container": "d1a5a16bf81e5a4f47c56dfb3d22594e2739df1ee754c43c899ecc9f140ae4ee",
+          "ID": "d1a5a16bf81e",
+          "MemPerc": "19.36%",
+          "MemUsage": "148.7MiB / 768MiB",
+          "Name": "shifts-web-1",
+          "NetIO": "7.17MB / 8.38MB",
+          "PIDs": "47"
+        },
+        {
+          "BlockIO": "1.28MB / 57.6MB",
+          "CPUPerc": "0.02%",
+          "Container": "2b227008d1285bc15cb8106026d33d973810bb905324f6c9a56cd9a5b8388051",
+          "ID": "2b227008d128",
+          "MemPerc": "0.44%",
+          "MemUsage": "34.86MiB / 7.755GiB",
+          "Name": "shifts-db-1",
+          "NetIO": "3.86MB / 4.31MB",
+          "PIDs": "11"
+        },
+        {
+          "BlockIO": "520kB / 1.7MB",
+          "CPUPerc": "0.04%",
+          "Container": "b5fa45f78aea052a9ef8cf3f83db4ef6ce49ea5d21559bf63f0b47fd798490e1",
+          "ID": "b5fa45f78aea",
+          "MemPerc": "0.36%",
+          "MemUsage": "28.89MiB / 7.755GiB",
+          "Name": "shifts-prometheus-1",
+          "NetIO": "2.78MB / 279kB",
+          "PIDs": "8"
+        }
+      ]
+    },
+    {
+      "t": 1797274807.5207396,
+      "rows": [
+        {
+          "BlockIO": "8.19kB / 4.1kB",
+          "CPUPerc": "8.67%",
+          "Container": "c6b0330689d08286eef849f8c06c60eece5b7c2ab23fc94a8544d4d35b8a281f",
+          "ID": "c6b0330689d0",
+          "MemPerc": "0.29%",
+          "MemUsage": "22.97MiB / 7.755GiB",
+          "Name": "shifts-lb-1",
+          "NetIO": "5.98MB / 7.45MB",
           "PIDs": "5"
         },
         {
-          "BlockIO": "57.1MB / 0B",
-          "CPUPerc": "17.93%",
-          "Container": "26f0904a42ff83eb1f323a26d4ca143fdeb4a48bf4554f039b83c34e0591b40d",
-          "ID": "26f0904a42ff",
-          "MemPerc": "21.89%",
-          "MemUsage": "168.1MiB / 768MiB",
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "6.26%",
+          "Container": "d1a5a16bf81e5a4f47c56dfb3d22594e2739df1ee754c43c899ecc9f140ae4ee",
+          "ID": "d1a5a16bf81e",
+          "MemPerc": "24.87%",
+          "MemUsage": "191MiB / 768MiB",
           "Name": "shifts-web-1",
-          "NetIO": "8.96MB / 10.5MB",
+          "NetIO": "7.77MB / 8.69MB",
           "PIDs": "48"
         },
         {
-          "BlockIO": "71.2MB / 59.6MB",
-          "CPUPerc": "2.98%",
-          "Container": "f100cf4123c4538ab7c76d9093505528483c0671e03ead516a91a5498177e09b",
-          "ID": "f100cf4123c4",
-          "MemPerc": "0.73%",
-          "MemUsage": "58.31MiB / 7.755GiB",
+          "BlockIO": "1.28MB / 57.6MB",
+          "CPUPerc": "0.01%",
+          "Container": "2b227008d1285bc15cb8106026d33d973810bb905324f6c9a56cd9a5b8388051",
+          "ID": "2b227008d128",
+          "MemPerc": "0.44%",
+          "MemUsage": "34.86MiB / 7.755GiB",
           "Name": "shifts-db-1",
-          "NetIO": "4.81MB / 5.51MB",
-          "PIDs": "12"
-        },
-        {
-          "BlockIO": "160MB / 1.45MB",
-          "CPUPerc": "0.59%",
-          "Container": "052147290f6fc10494606a48e8fc4a6e903c5fe2bfe958e470e5ba36679e97cb",
-          "ID": "052147290f6f",
-          "MemPerc": "1.23%",
-          "MemUsage": "98.03MiB / 7.755GiB",
-          "Name": "shifts-prometheus-1",
-          "NetIO": "1.49MB / 157kB",
-          "PIDs": "8"
-        }
-      ]
-    },
-    {
-      "t": 1797269252.3428948,
-      "rows": [
-        {
-          "BlockIO": "295kB / 4.1kB",
-          "CPUPerc": "5.54%",
-          "Container": "0cf61e4fb5fefa16c17afccb3500cb71d15bf30a1423b17d1bf8b53af0b50527",
-          "ID": "0cf61e4fb5fe",
-          "MemPerc": "0.28%",
-          "MemUsage": "22.54MiB / 7.755GiB",
-          "Name": "shifts-lb-1",
-          "NetIO": "7.16MB / 8.63MB",
-          "PIDs": "3"
-        },
-        {
-          "BlockIO": "57.1MB / 0B",
-          "CPUPerc": "28.45%",
-          "Container": "26f0904a42ff83eb1f323a26d4ca143fdeb4a48bf4554f039b83c34e0591b40d",
-          "ID": "26f0904a42ff",
-          "MemPerc": "25.02%",
-          "MemUsage": "192.2MiB / 768MiB",
-          "Name": "shifts-web-1",
-          "NetIO": "9.45MB / 10.8MB",
-          "PIDs": "48"
-        },
-        {
-          "BlockIO": "71.2MB / 59.6MB",
-          "CPUPerc": "3.49%",
-          "Container": "f100cf4123c4538ab7c76d9093505528483c0671e03ead516a91a5498177e09b",
-          "ID": "f100cf4123c4",
-          "MemPerc": "0.73%",
-          "MemUsage": "57.93MiB / 7.755GiB",
-          "Name": "shifts-db-1",
-          "NetIO": "4.81MB / 5.51MB",
+          "NetIO": "3.86MB / 4.31MB",
           "PIDs": "11"
         },
         {
-          "BlockIO": "160MB / 1.47MB",
-          "CPUPerc": "0.63%",
-          "Container": "052147290f6fc10494606a48e8fc4a6e903c5fe2bfe958e470e5ba36679e97cb",
-          "ID": "052147290f6f",
-          "MemPerc": "1.23%",
-          "MemUsage": "98.03MiB / 7.755GiB",
+          "BlockIO": "520kB / 1.7MB",
+          "CPUPerc": "0.00%",
+          "Container": "b5fa45f78aea052a9ef8cf3f83db4ef6ce49ea5d21559bf63f0b47fd798490e1",
+          "ID": "b5fa45f78aea",
+          "MemPerc": "0.36%",
+          "MemUsage": "28.89MiB / 7.755GiB",
           "Name": "shifts-prometheus-1",
-          "NetIO": "1.49MB / 157kB",
+          "NetIO": "2.78MB / 280kB",
           "PIDs": "8"
         }
       ]
     },
     {
-      "t": 1797269256.555041,
+      "t": 1797274811.6140332,
       "rows": [
         {
-          "BlockIO": "365kB / 4.1kB",
-          "CPUPerc": "6.24%",
-          "Container": "0cf61e4fb5fefa16c17afccb3500cb71d15bf30a1423b17d1bf8b53af0b50527",
-          "ID": "0cf61e4fb5fe",
-          "MemPerc": "0.28%",
-          "MemUsage": "22.12MiB / 7.755GiB",
-          "Name": "shifts-lb-1",
-          "NetIO": "8.01MB / 9.78MB",
-          "PIDs": "3"
-        },
-        {
-          "BlockIO": "57.1MB / 0B",
-          "CPUPerc": "55.90%",
-          "Container": "26f0904a42ff83eb1f323a26d4ca143fdeb4a48bf4554f039b83c34e0591b40d",
-          "ID": "26f0904a42ff",
-          "MemPerc": "30.74%",
-          "MemUsage": "236.1MiB / 768MiB",
-          "Name": "shifts-web-1",
-          "NetIO": "10.2MB / 11.2MB",
-          "PIDs": "48"
-        },
-        {
-          "BlockIO": "71.2MB / 59.6MB",
-          "CPUPerc": "2.08%",
-          "Container": "f100cf4123c4538ab7c76d9093505528483c0671e03ead516a91a5498177e09b",
-          "ID": "f100cf4123c4",
-          "MemPerc": "0.76%",
-          "MemUsage": "60.49MiB / 7.755GiB",
-          "Name": "shifts-db-1",
-          "NetIO": "4.81MB / 5.51MB",
-          "PIDs": "16"
-        },
-        {
-          "BlockIO": "160MB / 1.47MB",
-          "CPUPerc": "0.09%",
-          "Container": "052147290f6fc10494606a48e8fc4a6e903c5fe2bfe958e470e5ba36679e97cb",
-          "ID": "052147290f6f",
-          "MemPerc": "1.23%",
-          "MemUsage": "98.03MiB / 7.755GiB",
-          "Name": "shifts-prometheus-1",
-          "NetIO": "1.49MB / 157kB",
-          "PIDs": "8"
-        }
-      ]
-    },
-    {
-      "t": 1797269260.6561847,
-      "rows": [
-        {
-          "BlockIO": "365kB / 4.1kB",
-          "CPUPerc": "7.83%",
-          "Container": "0cf61e4fb5fefa16c17afccb3500cb71d15bf30a1423b17d1bf8b53af0b50527",
-          "ID": "0cf61e4fb5fe",
-          "MemPerc": "0.28%",
-          "MemUsage": "22.51MiB / 7.755GiB",
-          "Name": "shifts-lb-1",
-          "NetIO": "9.18MB / 11.5MB",
-          "PIDs": "3"
-        },
-        {
-          "BlockIO": "57.1MB / 0B",
-          "CPUPerc": "56.79%",
-          "Container": "26f0904a42ff83eb1f323a26d4ca143fdeb4a48bf4554f039b83c34e0591b40d",
-          "ID": "26f0904a42ff",
-          "MemPerc": "34.39%",
-          "MemUsage": "264.1MiB / 768MiB",
-          "Name": "shifts-web-1",
-          "NetIO": "11.1MB / 11.7MB",
-          "PIDs": "48"
-        },
-        {
-          "BlockIO": "71.6MB / 59.6MB",
-          "CPUPerc": "0.74%",
-          "Container": "f100cf4123c4538ab7c76d9093505528483c0671e03ead516a91a5498177e09b",
-          "ID": "f100cf4123c4",
-          "MemPerc": "0.73%",
-          "MemUsage": "57.8MiB / 7.755GiB",
-          "Name": "shifts-db-1",
-          "NetIO": "4.81MB / 5.51MB",
-          "PIDs": "11"
-        },
-        {
-          "BlockIO": "160MB / 1.47MB",
-          "CPUPerc": "0.08%",
-          "Container": "052147290f6fc10494606a48e8fc4a6e903c5fe2bfe958e470e5ba36679e97cb",
-          "ID": "052147290f6f",
-          "MemPerc": "1.23%",
-          "MemUsage": "98.03MiB / 7.755GiB",
-          "Name": "shifts-prometheus-1",
-          "NetIO": "1.49MB / 158kB",
-          "PIDs": "8"
-        }
-      ]
-    },
-    {
-      "t": 1797269264.7748096,
-      "rows": [
-        {
-          "BlockIO": "365kB / 4.1kB",
-          "CPUPerc": "7.98%",
-          "Container": "0cf61e4fb5fefa16c17afccb3500cb71d15bf30a1423b17d1bf8b53af0b50527",
-          "ID": "0cf61e4fb5fe",
+          "BlockIO": "8.19kB / 4.1kB",
+          "CPUPerc": "5.91%",
+          "Container": "c6b0330689d08286eef849f8c06c60eece5b7c2ab23fc94a8544d4d35b8a281f",
+          "ID": "c6b0330689d0",
           "MemPerc": "0.29%",
-          "MemUsage": "23.29MiB / 7.755GiB",
+          "MemUsage": "22.7MiB / 7.755GiB",
           "Name": "shifts-lb-1",
-          "NetIO": "10.4MB / 13.2MB",
+          "NetIO": "6.8MB / 8.46MB",
+          "PIDs": "3"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "57.25%",
+          "Container": "d1a5a16bf81e5a4f47c56dfb3d22594e2739df1ee754c43c899ecc9f140ae4ee",
+          "ID": "d1a5a16bf81e",
+          "MemPerc": "30.08%",
+          "MemUsage": "231MiB / 768MiB",
+          "Name": "shifts-web-1",
+          "NetIO": "8.37MB / 9MB",
+          "PIDs": "48"
+        },
+        {
+          "BlockIO": "1.28MB / 57.6MB",
+          "CPUPerc": "0.01%",
+          "Container": "2b227008d1285bc15cb8106026d33d973810bb905324f6c9a56cd9a5b8388051",
+          "ID": "2b227008d128",
+          "MemPerc": "0.44%",
+          "MemUsage": "34.86MiB / 7.755GiB",
+          "Name": "shifts-db-1",
+          "NetIO": "3.86MB / 4.31MB",
+          "PIDs": "11"
+        },
+        {
+          "BlockIO": "520kB / 1.7MB",
+          "CPUPerc": "0.57%",
+          "Container": "b5fa45f78aea052a9ef8cf3f83db4ef6ce49ea5d21559bf63f0b47fd798490e1",
+          "ID": "b5fa45f78aea",
+          "MemPerc": "0.36%",
+          "MemUsage": "28.89MiB / 7.755GiB",
+          "Name": "shifts-prometheus-1",
+          "NetIO": "2.78MB / 280kB",
+          "PIDs": "8"
+        }
+      ]
+    },
+    {
+      "t": 1797274815.7224228,
+      "rows": [
+        {
+          "BlockIO": "8.19kB / 4.1kB",
+          "CPUPerc": "5.46%",
+          "Container": "c6b0330689d08286eef849f8c06c60eece5b7c2ab23fc94a8544d4d35b8a281f",
+          "ID": "c6b0330689d0",
+          "MemPerc": "0.27%",
+          "MemUsage": "21.77MiB / 7.755GiB",
+          "Name": "shifts-lb-1",
+          "NetIO": "7.35MB / 9.23MB",
           "PIDs": "5"
         },
         {
-          "BlockIO": "57.1MB / 0B",
-          "CPUPerc": "4.08%",
-          "Container": "26f0904a42ff83eb1f323a26d4ca143fdeb4a48bf4554f039b83c34e0591b40d",
-          "ID": "26f0904a42ff",
-          "MemPerc": "40.99%",
-          "MemUsage": "314.8MiB / 768MiB",
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "31.38%",
+          "Container": "d1a5a16bf81e5a4f47c56dfb3d22594e2739df1ee754c43c899ecc9f140ae4ee",
+          "ID": "d1a5a16bf81e",
+          "MemPerc": "34.10%",
+          "MemUsage": "261.9MiB / 768MiB",
           "Name": "shifts-web-1",
-          "NetIO": "12MB / 12.2MB",
-          "PIDs": "47"
+          "NetIO": "8.95MB / 9.31MB",
+          "PIDs": "48"
         },
         {
-          "BlockIO": "71.6MB / 59.6MB",
-          "CPUPerc": "0.01%",
-          "Container": "f100cf4123c4538ab7c76d9093505528483c0671e03ead516a91a5498177e09b",
-          "ID": "f100cf4123c4",
-          "MemPerc": "0.73%",
-          "MemUsage": "57.79MiB / 7.755GiB",
+          "BlockIO": "1.28MB / 57.6MB",
+          "CPUPerc": "3.98%",
+          "Container": "2b227008d1285bc15cb8106026d33d973810bb905324f6c9a56cd9a5b8388051",
+          "ID": "2b227008d128",
+          "MemPerc": "0.44%",
+          "MemUsage": "34.86MiB / 7.755GiB",
           "Name": "shifts-db-1",
-          "NetIO": "4.81MB / 5.51MB",
+          "NetIO": "3.86MB / 4.31MB",
           "PIDs": "11"
         },
         {
-          "BlockIO": "160MB / 1.47MB",
-          "CPUPerc": "0.07%",
-          "Container": "052147290f6fc10494606a48e8fc4a6e903c5fe2bfe958e470e5ba36679e97cb",
-          "ID": "052147290f6f",
-          "MemPerc": "1.23%",
-          "MemUsage": "98.03MiB / 7.755GiB",
+          "BlockIO": "520kB / 1.71MB",
+          "CPUPerc": "0.80%",
+          "Container": "b5fa45f78aea052a9ef8cf3f83db4ef6ce49ea5d21559bf63f0b47fd798490e1",
+          "ID": "b5fa45f78aea",
+          "MemPerc": "0.36%",
+          "MemUsage": "28.89MiB / 7.755GiB",
           "Name": "shifts-prometheus-1",
-          "NetIO": "1.49MB / 158kB",
+          "NetIO": "2.78MB / 280kB",
           "PIDs": "8"
         }
       ]
     },
     {
-      "t": 1797269268.9918702,
+      "t": 1797274819.8088007,
       "rows": [
         {
-          "BlockIO": "365kB / 4.1kB",
-          "CPUPerc": "4.09%",
-          "Container": "0cf61e4fb5fefa16c17afccb3500cb71d15bf30a1423b17d1bf8b53af0b50527",
-          "ID": "0cf61e4fb5fe",
-          "MemPerc": "0.30%",
-          "MemUsage": "23.67MiB / 7.755GiB",
+          "BlockIO": "8.19kB / 4.1kB",
+          "CPUPerc": "9.26%",
+          "Container": "c6b0330689d08286eef849f8c06c60eece5b7c2ab23fc94a8544d4d35b8a281f",
+          "ID": "c6b0330689d0",
+          "MemPerc": "0.28%",
+          "MemUsage": "22.5MiB / 7.755GiB",
           "Name": "shifts-lb-1",
-          "NetIO": "11.3MB / 14.1MB",
+          "NetIO": "8.86MB / 11.3MB",
           "PIDs": "3"
         },
         {
-          "BlockIO": "57.1MB / 0B",
-          "CPUPerc": "41.19%",
-          "Container": "26f0904a42ff83eb1f323a26d4ca143fdeb4a48bf4554f039b83c34e0591b40d",
-          "ID": "26f0904a42ff",
-          "MemPerc": "48.22%",
-          "MemUsage": "370.3MiB / 768MiB",
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "34.95%",
+          "Container": "d1a5a16bf81e5a4f47c56dfb3d22594e2739df1ee754c43c899ecc9f140ae4ee",
+          "ID": "d1a5a16bf81e",
+          "MemPerc": "39.96%",
+          "MemUsage": "306.9MiB / 768MiB",
           "Name": "shifts-web-1",
-          "NetIO": "12.9MB / 12.7MB",
-          "PIDs": "47"
+          "NetIO": "9.88MB / 9.85MB",
+          "PIDs": "48"
         },
         {
-          "BlockIO": "71.6MB / 59.6MB",
-          "CPUPerc": "0.01%",
-          "Container": "f100cf4123c4538ab7c76d9093505528483c0671e03ead516a91a5498177e09b",
-          "ID": "f100cf4123c4",
-          "MemPerc": "0.73%",
-          "MemUsage": "57.79MiB / 7.755GiB",
+          "BlockIO": "1.28MB / 57.6MB",
+          "CPUPerc": "0.00%",
+          "Container": "2b227008d1285bc15cb8106026d33d973810bb905324f6c9a56cd9a5b8388051",
+          "ID": "2b227008d128",
+          "MemPerc": "0.44%",
+          "MemUsage": "34.86MiB / 7.755GiB",
           "Name": "shifts-db-1",
-          "NetIO": "4.81MB / 5.51MB",
+          "NetIO": "3.86MB / 4.31MB",
           "PIDs": "11"
         },
         {
-          "BlockIO": "160MB / 1.48MB",
+          "BlockIO": "520kB / 1.71MB",
           "CPUPerc": "0.00%",
-          "Container": "052147290f6fc10494606a48e8fc4a6e903c5fe2bfe958e470e5ba36679e97cb",
-          "ID": "052147290f6f",
-          "MemPerc": "1.23%",
-          "MemUsage": "98.04MiB / 7.755GiB",
+          "Container": "b5fa45f78aea052a9ef8cf3f83db4ef6ce49ea5d21559bf63f0b47fd798490e1",
+          "ID": "b5fa45f78aea",
+          "MemPerc": "0.36%",
+          "MemUsage": "28.89MiB / 7.755GiB",
           "Name": "shifts-prometheus-1",
-          "NetIO": "1.49MB / 158kB",
+          "NetIO": "2.78MB / 280kB",
           "PIDs": "8"
         }
       ]
     },
     {
-      "t": 1797269273.0671597,
+      "t": 1797274823.9883819,
       "rows": [
         {
-          "BlockIO": "365kB / 4.1kB",
-          "CPUPerc": "2.79%",
-          "Container": "0cf61e4fb5fefa16c17afccb3500cb71d15bf30a1423b17d1bf8b53af0b50527",
-          "ID": "0cf61e4fb5fe",
-          "MemPerc": "0.30%",
-          "MemUsage": "24.08MiB / 7.755GiB",
+          "BlockIO": "8.19kB / 4.1kB",
+          "CPUPerc": "7.43%",
+          "Container": "c6b0330689d08286eef849f8c06c60eece5b7c2ab23fc94a8544d4d35b8a281f",
+          "ID": "c6b0330689d0",
+          "MemPerc": "0.29%",
+          "MemUsage": "22.97MiB / 7.755GiB",
           "Name": "shifts-lb-1",
-          "NetIO": "12.7MB / 16.1MB",
+          "NetIO": "10MB / 12.9MB",
+          "PIDs": "5"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "30.40%",
+          "Container": "d1a5a16bf81e5a4f47c56dfb3d22594e2739df1ee754c43c899ecc9f140ae4ee",
+          "ID": "d1a5a16bf81e",
+          "MemPerc": "45.06%",
+          "MemUsage": "346.1MiB / 768MiB",
+          "Name": "shifts-web-1",
+          "NetIO": "10.7MB / 10.4MB",
+          "PIDs": "48"
+        },
+        {
+          "BlockIO": "1.5MB / 57.7MB",
+          "CPUPerc": "0.54%",
+          "Container": "2b227008d1285bc15cb8106026d33d973810bb905324f6c9a56cd9a5b8388051",
+          "ID": "2b227008d128",
+          "MemPerc": "0.44%",
+          "MemUsage": "34.9MiB / 7.755GiB",
+          "Name": "shifts-db-1",
+          "NetIO": "3.86MB / 4.32MB",
+          "PIDs": "11"
+        },
+        {
+          "BlockIO": "520kB / 1.72MB",
+          "CPUPerc": "0.05%",
+          "Container": "b5fa45f78aea052a9ef8cf3f83db4ef6ce49ea5d21559bf63f0b47fd798490e1",
+          "ID": "b5fa45f78aea",
+          "MemPerc": "0.36%",
+          "MemUsage": "28.89MiB / 7.755GiB",
+          "Name": "shifts-prometheus-1",
+          "NetIO": "2.78MB / 281kB",
+          "PIDs": "8"
+        }
+      ]
+    },
+    {
+      "t": 1797274828.0974855,
+      "rows": [
+        {
+          "BlockIO": "8.19kB / 4.1kB",
+          "CPUPerc": "19.43%",
+          "Container": "c6b0330689d08286eef849f8c06c60eece5b7c2ab23fc94a8544d4d35b8a281f",
+          "ID": "c6b0330689d0",
+          "MemPerc": "0.31%",
+          "MemUsage": "24.38MiB / 7.755GiB",
+          "Name": "shifts-lb-1",
+          "NetIO": "11.3MB / 14.6MB",
+          "PIDs": "5"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "21.67%",
+          "Container": "d1a5a16bf81e5a4f47c56dfb3d22594e2739df1ee754c43c899ecc9f140ae4ee",
+          "ID": "d1a5a16bf81e",
+          "MemPerc": "51.96%",
+          "MemUsage": "399.1MiB / 768MiB",
+          "Name": "shifts-web-1",
+          "NetIO": "11.7MB / 10.9MB",
+          "PIDs": "48"
+        },
+        {
+          "BlockIO": "1.5MB / 57.7MB",
+          "CPUPerc": "0.01%",
+          "Container": "2b227008d1285bc15cb8106026d33d973810bb905324f6c9a56cd9a5b8388051",
+          "ID": "2b227008d128",
+          "MemPerc": "0.46%",
+          "MemUsage": "36.74MiB / 7.755GiB",
+          "Name": "shifts-db-1",
+          "NetIO": "3.86MB / 4.32MB",
+          "PIDs": "11"
+        },
+        {
+          "BlockIO": "520kB / 1.72MB",
+          "CPUPerc": "0.00%",
+          "Container": "b5fa45f78aea052a9ef8cf3f83db4ef6ce49ea5d21559bf63f0b47fd798490e1",
+          "ID": "b5fa45f78aea",
+          "MemPerc": "0.36%",
+          "MemUsage": "28.89MiB / 7.755GiB",
+          "Name": "shifts-prometheus-1",
+          "NetIO": "2.78MB / 281kB",
+          "PIDs": "8"
+        }
+      ]
+    },
+    {
+      "t": 1797274832.3058732,
+      "rows": [
+        {
+          "BlockIO": "8.19kB / 4.1kB",
+          "CPUPerc": "7.23%",
+          "Container": "c6b0330689d08286eef849f8c06c60eece5b7c2ab23fc94a8544d4d35b8a281f",
+          "ID": "c6b0330689d0",
+          "MemPerc": "0.31%",
+          "MemUsage": "24.35MiB / 7.755GiB",
+          "Name": "shifts-lb-1",
+          "NetIO": "12.5MB / 16.1MB",
           "PIDs": "3"
         },
         {
-          "BlockIO": "57.1MB / 0B",
-          "CPUPerc": "90.78%",
-          "Container": "26f0904a42ff83eb1f323a26d4ca143fdeb4a48bf4554f039b83c34e0591b40d",
-          "ID": "26f0904a42ff",
-          "MemPerc": "52.26%",
-          "MemUsage": "401.3MiB / 768MiB",
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "24.09%",
+          "Container": "d1a5a16bf81e5a4f47c56dfb3d22594e2739df1ee754c43c899ecc9f140ae4ee",
+          "ID": "d1a5a16bf81e",
+          "MemPerc": "59.44%",
+          "MemUsage": "456.5MiB / 768MiB",
           "Name": "shifts-web-1",
-          "NetIO": "13.6MB / 13.1MB",
-          "PIDs": "52"
+          "NetIO": "12.6MB / 11.4MB",
+          "PIDs": "49"
         },
         {
-          "BlockIO": "71.6MB / 59.6MB",
-          "CPUPerc": "0.00%",
-          "Container": "f100cf4123c4538ab7c76d9093505528483c0671e03ead516a91a5498177e09b",
-          "ID": "f100cf4123c4",
-          "MemPerc": "0.73%",
-          "MemUsage": "58.09MiB / 7.755GiB",
+          "BlockIO": "1.5MB / 57.7MB",
+          "CPUPerc": "0.01%",
+          "Container": "2b227008d1285bc15cb8106026d33d973810bb905324f6c9a56cd9a5b8388051",
+          "ID": "2b227008d128",
+          "MemPerc": "0.46%",
+          "MemUsage": "36.73MiB / 7.755GiB",
           "Name": "shifts-db-1",
-          "NetIO": "4.82MB / 5.52MB",
+          "NetIO": "3.86MB / 4.32MB",
           "PIDs": "11"
         },
         {
-          "BlockIO": "160MB / 1.48MB",
+          "BlockIO": "520kB / 1.73MB",
           "CPUPerc": "0.00%",
-          "Container": "052147290f6fc10494606a48e8fc4a6e903c5fe2bfe958e470e5ba36679e97cb",
-          "ID": "052147290f6f",
-          "MemPerc": "1.23%",
-          "MemUsage": "98.05MiB / 7.755GiB",
+          "Container": "b5fa45f78aea052a9ef8cf3f83db4ef6ce49ea5d21559bf63f0b47fd798490e1",
+          "ID": "b5fa45f78aea",
+          "MemPerc": "0.36%",
+          "MemUsage": "28.9MiB / 7.755GiB",
           "Name": "shifts-prometheus-1",
-          "NetIO": "1.5MB / 159kB",
+          "NetIO": "2.78MB / 282kB",
           "PIDs": "8"
         }
       ]
     },
     {
-      "t": 1797269277.1981366,
+      "t": 1797274836.4982917,
       "rows": [
         {
-          "BlockIO": "365kB / 4.1kB",
-          "CPUPerc": "3.84%",
-          "Container": "0cf61e4fb5fefa16c17afccb3500cb71d15bf30a1423b17d1bf8b53af0b50527",
-          "ID": "0cf61e4fb5fe",
-          "MemPerc": "0.18%",
-          "MemUsage": "14.11MiB / 7.755GiB",
+          "BlockIO": "8.19kB / 4.1kB",
+          "CPUPerc": "4.40%",
+          "Container": "c6b0330689d08286eef849f8c06c60eece5b7c2ab23fc94a8544d4d35b8a281f",
+          "ID": "c6b0330689d0",
+          "MemPerc": "0.29%",
+          "MemUsage": "22.64MiB / 7.755GiB",
+          "Name": "shifts-lb-1",
+          "NetIO": "13.5MB / 17.5MB",
+          "PIDs": "3"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "11.03%",
+          "Container": "d1a5a16bf81e5a4f47c56dfb3d22594e2739df1ee754c43c899ecc9f140ae4ee",
+          "ID": "d1a5a16bf81e",
+          "MemPerc": "64.73%",
+          "MemUsage": "497.2MiB / 768MiB",
+          "Name": "shifts-web-1",
+          "NetIO": "13.4MB / 11.9MB",
+          "PIDs": "49"
+        },
+        {
+          "BlockIO": "1.5MB / 57.7MB",
+          "CPUPerc": "0.00%",
+          "Container": "2b227008d1285bc15cb8106026d33d973810bb905324f6c9a56cd9a5b8388051",
+          "ID": "2b227008d128",
+          "MemPerc": "0.46%",
+          "MemUsage": "36.71MiB / 7.755GiB",
+          "Name": "shifts-db-1",
+          "NetIO": "3.86MB / 4.32MB",
+          "PIDs": "11"
+        },
+        {
+          "BlockIO": "520kB / 1.74MB",
+          "CPUPerc": "0.67%",
+          "Container": "b5fa45f78aea052a9ef8cf3f83db4ef6ce49ea5d21559bf63f0b47fd798490e1",
+          "ID": "b5fa45f78aea",
+          "MemPerc": "0.36%",
+          "MemUsage": "28.9MiB / 7.755GiB",
+          "Name": "shifts-prometheus-1",
+          "NetIO": "2.78MB / 282kB",
+          "PIDs": "8"
+        }
+      ]
+    },
+    {
+      "t": 1797274840.6006103,
+      "rows": [
+        {
+          "BlockIO": "8.19kB / 4.1kB",
+          "CPUPerc": "0.00%",
+          "Container": "c6b0330689d08286eef849f8c06c60eece5b7c2ab23fc94a8544d4d35b8a281f",
+          "ID": "c6b0330689d0",
+          "MemPerc": "0.11%",
+          "MemUsage": "8.449MiB / 7.755GiB",
           "Name": "shifts-lb-1",
           "NetIO": "13.6MB / 17.6MB",
           "PIDs": "3"
         },
         {
-          "BlockIO": "57.1MB / 0B",
-          "CPUPerc": "3.43%",
-          "Container": "26f0904a42ff83eb1f323a26d4ca143fdeb4a48bf4554f039b83c34e0591b40d",
-          "ID": "26f0904a42ff",
-          "MemPerc": "57.42%",
-          "MemUsage": "441MiB / 768MiB",
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "3.44%",
+          "Container": "d1a5a16bf81e5a4f47c56dfb3d22594e2739df1ee754c43c899ecc9f140ae4ee",
+          "ID": "d1a5a16bf81e",
+          "MemPerc": "64.62%",
+          "MemUsage": "496.3MiB / 768MiB",
           "Name": "shifts-web-1",
-          "NetIO": "14.5MB / 13.7MB",
-          "PIDs": "52"
+          "NetIO": "13.5MB / 11.9MB",
+          "PIDs": "49"
         },
         {
-          "BlockIO": "71.6MB / 59.6MB",
+          "BlockIO": "1.5MB / 57.7MB",
           "CPUPerc": "0.00%",
-          "Container": "f100cf4123c4538ab7c76d9093505528483c0671e03ead516a91a5498177e09b",
-          "ID": "f100cf4123c4",
-          "MemPerc": "0.73%",
-          "MemUsage": "58.1MiB / 7.755GiB",
+          "Container": "2b227008d1285bc15cb8106026d33d973810bb905324f6c9a56cd9a5b8388051",
+          "ID": "2b227008d128",
+          "MemPerc": "0.46%",
+          "MemUsage": "36.71MiB / 7.755GiB",
           "Name": "shifts-db-1",
-          "NetIO": "4.82MB / 5.52MB",
+          "NetIO": "3.86MB / 4.32MB",
           "PIDs": "11"
         },
         {
-          "BlockIO": "160MB / 1.48MB",
-          "CPUPerc": "0.17%",
-          "Container": "052147290f6fc10494606a48e8fc4a6e903c5fe2bfe958e470e5ba36679e97cb",
-          "ID": "052147290f6f",
-          "MemPerc": "1.23%",
-          "MemUsage": "98.05MiB / 7.755GiB",
+          "BlockIO": "520kB / 1.74MB",
+          "CPUPerc": "0.14%",
+          "Container": "b5fa45f78aea052a9ef8cf3f83db4ef6ce49ea5d21559bf63f0b47fd798490e1",
+          "ID": "b5fa45f78aea",
+          "MemPerc": "0.36%",
+          "MemUsage": "28.98MiB / 7.755GiB",
           "Name": "shifts-prometheus-1",
-          "NetIO": "1.5MB / 160kB",
-          "PIDs": "8"
-        }
-      ]
-    },
-    {
-      "t": 1797269281.263975,
-      "rows": [
-        {
-          "BlockIO": "365kB / 4.1kB",
-          "CPUPerc": "0.00%",
-          "Container": "0cf61e4fb5fefa16c17afccb3500cb71d15bf30a1423b17d1bf8b53af0b50527",
-          "ID": "0cf61e4fb5fe",
-          "MemPerc": "0.10%",
-          "MemUsage": "8.07MiB / 7.755GiB",
-          "Name": "shifts-lb-1",
-          "NetIO": "13.7MB / 17.7MB",
-          "PIDs": "3"
-        },
-        {
-          "BlockIO": "57.1MB / 0B",
-          "CPUPerc": "3.34%",
-          "Container": "26f0904a42ff83eb1f323a26d4ca143fdeb4a48bf4554f039b83c34e0591b40d",
-          "ID": "26f0904a42ff",
-          "MemPerc": "57.41%",
-          "MemUsage": "440.9MiB / 768MiB",
-          "Name": "shifts-web-1",
-          "NetIO": "14.6MB / 13.7MB",
-          "PIDs": "52"
-        },
-        {
-          "BlockIO": "71.6MB / 59.6MB",
-          "CPUPerc": "3.21%",
-          "Container": "f100cf4123c4538ab7c76d9093505528483c0671e03ead516a91a5498177e09b",
-          "ID": "f100cf4123c4",
-          "MemPerc": "0.73%",
-          "MemUsage": "58.1MiB / 7.755GiB",
-          "Name": "shifts-db-1",
-          "NetIO": "4.82MB / 5.52MB",
-          "PIDs": "11"
-        },
-        {
-          "BlockIO": "160MB / 1.5MB",
-          "CPUPerc": "0.77%",
-          "Container": "052147290f6fc10494606a48e8fc4a6e903c5fe2bfe958e470e5ba36679e97cb",
-          "ID": "052147290f6f",
-          "MemPerc": "1.23%",
-          "MemUsage": "98.05MiB / 7.755GiB",
-          "Name": "shifts-prometheus-1",
-          "NetIO": "1.51MB / 160kB",
+          "NetIO": "2.78MB / 282kB",
           "PIDs": "8"
         }
       ]
@@ -1185,25 +1185,25 @@
       "step": 0,
       "target_rps": 200.0,
       "window_unix": [
-        1797269220.8580036,
-        1797269235.8580036
+        1797274780.5612085,
+        1797274795.5612085
       ],
       "server_p99": null,
       "pool_wait_p99": null,
       "instances_up": 1.0,
-      "cpu_per_instance": 5.8199999999999985,
-      "rps_server_total": 200.8,
+      "cpu_per_instance": 6.749999999999998,
+      "rps_server_total": 200.70000000000002,
       "in_flight_per_instance": null,
       "pool_busy_per_instance": null,
       "pool_busy_max": null,
-      "cpu_cores_per_instance": 0.3879999999999999
+      "cpu_cores_per_instance": 0.4499999999999999
     },
     {
       "step": 1,
       "target_rps": 400.0,
       "window_unix": [
-        1797269240.8580036,
-        1797269255.8580036
+        1797274800.5612085,
+        1797274815.5612085
       ],
       "server_p99": null,
       "pool_wait_p99": null,
@@ -1218,8 +1218,8 @@
       "step": 2,
       "target_rps": 600.0,
       "window_unix": [
-        1797269260.8580036,
-        1797269275.8580036
+        1797274820.5612085,
+        1797274835.5612085
       ],
       "server_p99": null,
       "pool_wait_p99": null,

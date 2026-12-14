@@ -1,0 +1,107 @@
+{
+  "variant": 21,
+  "label": "коректна зупинка",
+  "base": "http://127.0.0.1:18080",
+  "path": "/shifts/{id}",
+  "procs": 1,
+  "profile": {
+    "warmup_s": 5.0,
+    "warmup_rate": 200.0,
+    "step_s": 60.0,
+    "rate0": 200.0,
+    "rate_step": 0.0,
+    "transient_s": 5.0,
+    "timeout_s": 5.0
+  },
+  "connections": {
+    "total": 1500,
+    "per_proc": [
+      1500
+    ],
+    "opened": 36
+  },
+  "statuses": {
+    "200": 12993,
+    "0": 7
+  },
+  "max_rate_G": null,
+  "stop_reason": "max_steps",
+  "steps": [
+    {
+      "step": 0,
+      "target_rps": 200.0,
+      "window_s": [
+        10,
+        65
+      ],
+      "achieved_rps": 199.83636363636364,
+      "achieved_sd": 1.4241779482504384,
+      "sent_rps": 200.0,
+      "p50_ms": 3.3272432266677754,
+      "p95_ms": 9.234987577338936,
+      "p99_ms": 37.594444606909626,
+      "responses": 10998,
+      "non2xx": 7,
+      "non2xx_share": 0.0006364793598836152,
+      "connerr": 7,
+      "g3_buckets_le": {
+        "1": 6,
+        "2": 7,
+        "4": 8557,
+        "8": 10306,
+        "16": 10721,
+        "32": 10871,
+        "64": 10956,
+        "128": 10993,
+        "256": 10994,
+        "512": 10994,
+        "1024": 10994
+      },
+      "g3_total": 10998,
+      "m4_threshold_ms": 32,
+      "m4_within_count": 10871,
+      "m4_share": 0.988452,
+      "m4_share_percent": 98.85
+    }
+  ],
+  "m4": {
+    "buckets_g3_ms": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "baseline_p99_ms": 37.594444606909626,
+    "threshold_ms": 32,
+    "curve": [
+      {
+        "step": 0,
+        "target_rps": 200.0,
+        "achieved_rps": 199.84,
+        "m4_share": 0.988452,
+        "m4_share_percent": 98.85
+      }
+    ]
+  },
+  "X": 199.83636363636364,
+  "X_sd": 1.4241779482504384,
+  "X_step": 0,
+  "X_target_rps": 200.0,
+  "X_p50_ms": 3.3272432266677754,
+  "X_p95_ms": 9.234987577338936,
+  "X_p99_ms": 37.594444606909626,
+  "X_non2xx_share": 0.0006364793598836152,
+  "X_held": true,
+  "peak_achieved_rps": 199.83636363636364,
+  "peak_step": 0,
+  "last_step_held": true,
+  "start_wall": 1797275596.7576792,
+  "started_at": "2026-12-14T19:13:16"
+}
