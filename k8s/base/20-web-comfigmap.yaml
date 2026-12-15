@@ -1,0 +1,14 @@
+# Налаштування сервісу. Пароля тут немає: він лише в Secret db-secret.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-config
+  namespace: shifts
+data:
+  # варіант 21 (лабораторна робота 2): розмір пулу 5
+  DB_POOL_SIZE: "5"
+  # стале імʼя пода StatefulSet через headless Service
+  DB_HOST: db-0.db.shifts.svc.cluster.local
+  DB_PORT: "5432"
+  POSTGRES_USER: shifts
+  POSTGRES_DB: shifts

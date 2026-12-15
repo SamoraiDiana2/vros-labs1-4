@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from datetime import date
 from typing import Generator
 
-from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
+from fastapi import Depends, FastAPI, HTTPException, Path, Query, Request, Response
 from fastapi.responses import JSONResponse
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Gauge, Histogram, generate_latest
 from psycopg.errors import UniqueViolation
@@ -15,11 +15,16 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
 
 # ==========================================
-# 0. КОНФІГУРАЦІЯ ВАРІАНТА 21
+# 0. КОНФІГУРАЦІЯ ВАРІАНТА 21 (БЕЗ ЛР4)
 # ==========================================
 
+HOSTNAME = socket.gethostname()
+POD_NAME = os.environ.get("POD_NAME") or HOSTNAME
+
+# Варіант 21: ресурс /shifts, розмір пулу з'єднань 5
 DB_POOL_SIZE = int(os.environ.get("DB_POOL_SIZE", "5"))
-POD = os.environ.get("POD_NAME") or socket.gethostname()
+DEFAULT_LIMIT = 50
+MAX_LIMIT = 200
 
 # Набір бакетів гістограми Г3 у мілісекундах та секундах
 G3_BUCKETS_MS = (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024)
@@ -38,13 +43,22 @@ def select_m4_threshold_sec(baseline_p99_ms: float) -> float:
 
 
 # ==========================================
-# 1. DATABASE CONFIGURATION
+# 1. КОНФІГУРАЦІЯ БАЗИ ДАНИХ ТА ПУЛУ (5)
 # ==========================================
 
-DATABASE_URL = os.environ.get(
-    "DATABASE_URL",
-    "postgresql+psycopg://user:pass@localhost:5432/db",
-)
+def build_database_url() -> str:
+    env_url = os.environ.get("DATABASE_URL")
+    if env_url:
+        return env_url
+    host = os.environ.get("DB_HOST", "localhost")
+    port = os.environ.get("DB_PORT", "5432")
+    db = os.environ.get("POSTGRES_DB", "db")
+    user = os.environ.get("POSTGRES_USER", "user")
+    password = os.environ.get("POSTGRES_PASSWORD", "pass")
+    return f"postgresql+psycopg://{user}:{password}@{host}:{port}/{db}"
+
+
+DATABASE_URL = build_database_url()
 
 engine = create_engine(
     DATABASE_URL,
@@ -62,7 +76,7 @@ def get_session() -> Generator[Session, None, None]:
 
 
 # ==========================================
-# 2. SQLALCHEMY MODELS
+# 2. МОДЕЛІ SQLALCHEMY (/shifts)
 # ==========================================
 
 class Base(DeclarativeBase):
@@ -82,7 +96,7 @@ class Shift(Base):
 
 
 # ==========================================
-# 3. PYDANTIC SCHEMAS
+# 3. СХЕМИ PYDANTIC
 # ==========================================
 
 class ShiftIn(BaseModel):
@@ -108,7 +122,7 @@ class ShiftOut(ShiftIn):
 
 
 # ==========================================
-# 4. PROMETHEUS METRICS (Г3 + М4)
+# 4. МЕТРИКИ PROMETHEUS (Г3 + М4 + ПУЛ)
 # ==========================================
 
 REQS = Counter(
@@ -129,7 +143,22 @@ INPROG = Gauge(
     "Кількість запитів у процесі обробки",
 )
 
-# Допоміжні метрики для відстеження заданої інтенсивності та частки М4 у Prometheus
+POOL_BUSY = Gauge(
+    "db_pool_connections_busy",
+    "Зайняті з'єднання пулу",
+)
+
+POOL_SIZE = Gauge(
+    "db_pool_size",
+    "Розмір пулу з'єднань",
+)
+
+POOL_WAIT = Histogram(
+    "db_pool_wait_seconds",
+    "Час очікування з'єднання з пулу, с",
+    buckets=G3_BUCKETS_SEC,
+)
+
 TARGET_RPS = Gauge(
     "load_target_rps",
     "Задана інтенсивність навантаження на поточній сходинці, зап/с",
@@ -140,6 +169,8 @@ M4_SHARE = Gauge(
     "Метрика М4: частка запитів із тривалістю <= поріг за бакетом гістограми Г3",
     ["threshold_ms"],
 )
+
+POOL_SIZE.set(DB_POOL_SIZE)
 
 
 def compute_m4_from_histogram(threshold_sec: float, path_filter: str | None = None) -> dict:
@@ -167,7 +198,7 @@ def compute_m4_from_histogram(threshold_sec: float, path_filter: str | None = No
 
     return {
         "metric": "M4",
-        "pod": POD,
+        "pod": POD_NAME,
         "pool_size": DB_POOL_SIZE,
         "threshold_ms": threshold_ms,
         "threshold_sec": threshold_sec,
@@ -188,12 +219,16 @@ async def lifespan(app: FastAPI):
     engine.dispose()
 
 
-app = FastAPI(lifespan=lifespan)
+app = FastAPI(
+    lifespan=lifespan,
+    title="Сервіс змін (/shifts)",
+    version="1.0.0",
+    description="CRUD-сервіс для ресурсу /shifts (варіант 21, пул БД 5, гістограма Г3, метрика М4).",
+)
 
 
 @app.middleware("http")
 async def metrics_middleware(request: Request, call_next):
-    # Якщо генератор навантаження передає поточну інтенсивність сходинки у заголовку
     rps_hdr = request.headers.get("X-Target-RPS")
     if rps_hdr is not None:
         try:
@@ -217,15 +252,18 @@ async def metrics_middleware(request: Request, call_next):
         REQS.labels(method=request.method, path=path, code=str(code)).inc()
         INPROG.dec()
 
-    resp.headers["X-Pod"] = POD
+    resp.headers["X-Instance"] = HOSTNAME
+    resp.headers["X-Pod"] = POD_NAME
     return resp
 
 
 # ==========================================
-# 6. CRUD & HEALTH / METRICS ENDPOINTS
+# 6. ENDPOINTS: /shifts, /healthz, /livez, /metrics
 # ==========================================
 
-# 1. POST /shifts — створення (201 / 400)
+SHIFT_ID = Path(ge=1, le=2**63 - 1)
+
+
 @app.post("/shifts", response_model=ShiftOut, status_code=201)
 def create_shift(body: ShiftIn, session: Session = Depends(get_session)):
     shift = Shift(**body.model_dump())
@@ -241,16 +279,18 @@ def create_shift(body: ShiftIn, session: Session = Depends(get_session)):
     return shift
 
 
-# 2. GET /shifts — перелік із пагінацією та фільтрацією (200 / 400)
 @app.get("/shifts")
 def list_shifts(
     department: str | None = None,
-    limit: int = 50,
+    limit: int = DEFAULT_LIMIT,
     offset: int = 0,
     session: Session = Depends(get_session),
 ):
-    if not (1 <= limit <= 200) or offset < 0:
-        raise HTTPException(status_code=400, detail="limit від 1 до 200, offset від нуля")
+    if not (1 <= limit <= MAX_LIMIT) or offset < 0:
+        raise HTTPException(
+            status_code=400,
+            detail=f"limit від 1 до {MAX_LIMIT}, offset від нуля",
+        )
 
     stat = select(Shift)
     if department:
@@ -269,18 +309,16 @@ def list_shifts(
     }
 
 
-# 3. GET /shifts/{id} — отримати один запис (200 / 404)
 @app.get("/shifts/{id}", response_model=ShiftOut)
-def get_shift(id: int, session: Session = Depends(get_session)):
+def get_shift(id: int = SHIFT_ID, session: Session = Depends(get_session)):
     shift = session.get(Shift, id)
     if shift is None:
         raise HTTPException(status_code=404, detail="Зміну не знайдено")
     return shift
 
 
-# 4. PUT /shifts/{id} — повна заміна запису (200 / 404 / 400)
 @app.put("/shifts/{id}", response_model=ShiftOut)
-def update_shift(id: int, body: ShiftIn, session: Session = Depends(get_session)):
+def update_shift(id: int = SHIFT_ID, body: ShiftIn = ..., session: Session = Depends(get_session)):
     shift = session.get(Shift, id)
     if shift is None:
         raise HTTPException(status_code=404, detail="Зміну не знайдено")
@@ -300,9 +338,8 @@ def update_shift(id: int, body: ShiftIn, session: Session = Depends(get_session)
     return shift
 
 
-# 5. DELETE /shifts/{id} — видалення (204 / 404)
 @app.delete("/shifts/{id}", status_code=204)
-def delete_shift(id: int, session: Session = Depends(get_session)):
+def delete_shift(id: int = SHIFT_ID, session: Session = Depends(get_session)):
     shift = session.get(Shift, id)
     if shift is None:
         raise HTTPException(status_code=404, detail="Зміну не знайдено")
@@ -310,9 +347,9 @@ def delete_shift(id: int, session: Session = Depends(get_session)):
     session.commit()
 
 
-# 6. GET /healthz — перевірка готовності сервісу (200 / 503)
 @app.get("/healthz")
 def healthz(session: Session = Depends(get_session)):
+    t0 = time.perf_counter()
     try:
         session.execute(select(1))
     except Exception as exc:
@@ -320,22 +357,21 @@ def healthz(session: Session = Depends(get_session)):
             status_code=503,
             content={"status": "not ready", "error": str(exc)},
         )
+    finally:
+        POOL_WAIT.observe(time.perf_counter() - t0)
     return {"status": "ok"}
 
 
-# 7. GET /livez — перевірка життєздатності процесу (200)
 @app.get("/livez")
 async def livez():
     return {"status": "alive"}
 
 
-# 8. GET /metrics — експорт метрик Prometheus
 @app.get("/metrics")
 def metrics_endpoint():
     return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
 
 
-# 9. GET /metrics/m4 — розрахунок метрики М4 варіанта 21 за лічильником бакета Г3
 @app.get("/metrics/m4")
 def metric_m4_endpoint(
     baseline_p99_ms: float = Query(
