@@ -135,7 +135,7 @@ python -m loadgen.step --path /noop --out results/lab2/noop
 ```
 
 ```bash
-python -m loadgen.run_steps --instances 4 --max-rate 2797
+python -m loadgen.run_steps --instances 4 --max-rate 7993
 ```
 
 ```bash
