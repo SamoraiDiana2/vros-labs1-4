@@ -1,0 +1,18 @@
+# Кластер для лабораторної роботи 3, варіант 21: один вузол server і два agent.
+# Файл подається в `k3d cluster create --config <файл.yaml>`.
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: hpc
+servers: 1
+agents: 2
+ports:
+  # Service web (NodePort 30080) -> host 127.0.0.1:8080
+  # 8080 має бути вільним (на машині з RUN-LAB3.md, розділ 0, його тримає NI Application Web Server).
+  - port: 127.0.0.1:8080:30080
+    nodeFilters:
+      - loadbalancer
+  # Prometheus (NodePort 30090) -> host 127.0.0.1:9090
+  - port: 127.0.0.1:9090:30090
+    nodeFilters:
+      - loadbalancer
