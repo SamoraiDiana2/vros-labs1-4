@@ -12,7 +12,7 @@ Python (matplotlib потрібен тільки для діаграм).
 | --- | --- | --- | --- |
 | Про що | Спроєктувати і розгорнути CRUD-сервіс у Docker Compose, виміряти пропускну здатність | Додати метрики Prometheus, зміряти X(N) на 1-4 екземплярах, визначити параметри закону масштабованості | перенести сервіс, базу і моніторинг у Kubernetes, зміряти X(N) і дисбаланс у кластері, порівняти фіксовані репліки з HorizontalPodAutoscaler |
 | Варіант | **22** | **21** | **21** |
-| Звіт | [REPORT.md](REPORT.md) | [REPORT-LAB2.md](REPORT-LAB2.md)| |
+| Звіт | [REPORT.md](REPORT.md) | [REPORT-LAB2.md](REPORT-LAB2.md)| [REPORT-LAB3.md](REPORT-LAB3.md)|
 | Запуск | [RUN.md](RUN.md), детально [HOWTO.md](HOWTO.md) | [RUN-LAB2.md](RUN-LAB2.md)| [RUN-LAB3.md](RUN-LAB3.md), детально [HOWTO-LAB3.md](HOWTO-LAB3.md)|
 | Тег у git | `lab1` | `lab2` | `lab3` |
 
