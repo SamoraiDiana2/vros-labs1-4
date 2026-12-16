@@ -3,8 +3,7 @@
 [CmdletBinding()]
 param(
     [string]$Cluster = "hpc",
-    [string]$Image = "donor-registry:lab3",
-    [string]$WorkerImage = "donor-worker:lab4",
+    [string]$Image = "shifts:lab3",
     [switch]$RemoveImages
 )
 
