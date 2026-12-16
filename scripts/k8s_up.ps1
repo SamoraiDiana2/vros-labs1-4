@@ -233,7 +233,7 @@ if (-not $SkipMonitoring) {
         "--kube-context", $ctx, "-n", "monitoring", "--create-namespace",
         "-f", "k8s/monitoring/kube-prometheus-stack.values.yaml", "--wait", "--timeout", "15m") "helm kube-prometheus-stack"
     Invoke-Checked "helm" @("upgrade", "--install", "pg-exporter", "prometheus-community/prometheus-postgres-exporter",
-        "--kube-context", $ctx, "-n", "donors",
+        "--kube-context", $ctx, "-n", "shifts",
         "-f", "k8s/monitoring/postgres-exporter.values.yaml", "--wait", "--timeout", "5m") "helm postgres-exporter"
     Invoke-Kubectl @("apply", "-f", "k8s/monitoring/web-podmonitor.yaml")
     Invoke-Kubectl @("apply", "-f", "k8s/monitoring/worker-podmonitor.yaml")
