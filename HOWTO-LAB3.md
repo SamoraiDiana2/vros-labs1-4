@@ -11,7 +11,7 @@
 | Параметр | Значення | Де задано |
 |---|---|---|
 | R, найбільша кількість реплік | **3** | `k8s/hpa/web-hpa.yaml`, `maxReplicas` |
-| Кластер | **kind**, 1 server + 2 agent | `k8s/k3d-cluster.yaml` |
+| Кластер | **k3d**, 1 server + 2 agent | `k8s/k3d-cluster.yaml` |
 | `requests.cpu` / `limits.cpu` | **500m / 1** | `k8s/base/21-web-deployment.yaml` |
 | `limits.memory` | 768Mi | там само |
 | Цільове використання CPU для HPA | **50 %** | `k8s/hpa/web-hpa.yaml` |
