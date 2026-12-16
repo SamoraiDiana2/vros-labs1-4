@@ -1,21 +1,24 @@
+import asyncio
 import os
+import random
 import socket
 import time
 from contextlib import asynccontextmanager
 from datetime import date
-from typing import Generator
+from typing import Generator, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Path, Query, Request, Response
 from fastapi.responses import JSONResponse
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Gauge, Histogram, generate_latest
+from psycopg import errors as pg_errors
 from psycopg.errors import UniqueViolation
 from pydantic import BaseModel, ConfigDict, Field, field_validator
-from sqlalchemy import Date, SmallInteger, String, create_engine, func, select
+from sqlalchemy import Date, SmallInteger, String, create_engine, func, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
 
 # ==========================================
-# 0. КОНФІГУРАЦІЯ ВАРІАНТА 21 (БЕЗ ЛР4)
+# 0. КОНФІГУРАЦІЯ ВАРІАНТА 21 ТА ЛР4
 # ==========================================
 
 HOSTNAME = socket.gethostname()
@@ -25,6 +28,24 @@ POD_NAME = os.environ.get("POD_NAME") or HOSTNAME
 DB_POOL_SIZE = int(os.environ.get("DB_POOL_SIZE", "5"))
 DEFAULT_LIMIT = 50
 MAX_LIMIT = 200
+
+# Параметри ЛР4 (варіант 21)
+Q_LO = float(os.environ.get("Q_LO", "0.01"))
+Q_HI = float(os.environ.get("Q_HI", "0.99"))
+POLL_MS = float(os.environ.get("POLL_MS", "50.0"))      # T_poll = 50 мс
+LEASE_S = float(os.environ.get("LEASE_S", "15.0"))      # L = 15 с
+D3_MODE = os.environ.get("D3_MODE", "subquery").lower() # off | subquery | advisory_lock
+D3_ENABLED = os.environ.get("D3_ENABLED", "1") == "1"
+ACTIVE_D3 = D3_MODE if D3_ENABLED else "off"
+
+TASKS_SAMPLE_S = float(os.environ.get("TASKS_SAMPLE_S", "5"))
+LEASE_REAP = os.environ.get("LEASE_REAP", "1") == "1"
+SEED_MAX = 1 << 31
+
+TASK_COLS = (
+    "id, record_id, status, seed, attempts, max_attempts, token, lease_until, "
+    "worker_id, created_at, started_at, finished_at"
+)
 
 # Набір бакетів гістограми Г3 у мілісекундах та секундах
 G3_BUCKETS_MS = (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024)
@@ -122,7 +143,7 @@ class ShiftOut(ShiftIn):
 
 
 # ==========================================
-# 4. МЕТРИКИ PROMETHEUS (Г3 + М4 + ПУЛ)
+# 4. МЕТРИКИ PROMETHEUS (Г3 + М4 + ПУЛ + ЛР4)
 # ==========================================
 
 REQS = Counter(
@@ -170,6 +191,27 @@ M4_SHARE = Gauge(
     ["threshold_ms"],
 )
 
+# Метрики ЛР4 (черга задач, Ф1 та Д3)
+TASKS_QUEUED = Gauge("tasks_queued", "Задачі у статусі queued")
+TASKS_RUNNING = Gauge("tasks_running", "Задачі у статусі running")
+TASKS_DONE = Gauge("tasks_done", "Задачі у статусі done")
+TASKS_FAILED = Gauge("tasks_failed", "Задачі у статусі failed")
+
+LEASE_REQUEUED = Counter(
+    "tasks_lease_requeued_total",
+    "Задачі, зняті зі спливлим lease (сценарій Ф1 / відновлення після збою)",
+    ["to", "d3_mode"],
+)
+for _to in ("queued", "failed"):
+    LEASE_REQUEUED.labels(_to, ACTIVE_D3).inc(0)
+
+LR4_PARAMS = Gauge(
+    "lr4_variant21_config",
+    "Параметри ЛР4 для варіанта 21",
+    ["q_lo", "q_hi", "poll_ms", "lease_s", "d3_mode"],
+)
+LR4_PARAMS.labels(str(Q_LO), str(Q_HI), str(POLL_MS), str(LEASE_S), ACTIVE_D3).set(1)
+
 POOL_SIZE.set(DB_POOL_SIZE)
 
 
@@ -210,20 +252,81 @@ def compute_m4_from_histogram(threshold_sec: float, path_filter: str | None = No
 
 
 # ==========================================
-# 5. FASTAPI APP, LIFESPAN & MIDDLEWARE
+# 5. ФОНОВИЙ ЗБІР ТА REAP ПРОСТРОЧЕНИХ LEASE (Ф1)
+# ==========================================
+
+REAP_SQL = text("""
+    UPDATE tasks
+       SET status = CASE WHEN attempts >= max_attempts THEN 'failed' ELSE 'queued' END,
+           worker_id = NULL,
+           lease_until = NULL,
+           finished_at = CASE WHEN attempts >= max_attempts THEN now() ELSE finished_at END
+     WHERE status = 'running'
+       AND lease_until IS NOT NULL
+       AND lease_until < now()
+    RETURNING id, record_id, attempts, status
+""")
+
+
+def sample_tasks_once() -> None:
+    """Повертає задачі зі спливлим lease (L = 15 с) та оновлює лічильники станів черги."""
+    with engine.begin() as conn:
+        if LEASE_REAP:
+            reaped_rows = conn.execute(REAP_SQL).mappings().all()
+            for r in reaped_rows:
+                LEASE_REQUEUED.labels(r["status"], ACTIVE_D3).inc()
+
+        rows = conn.execute(
+            text(
+                "SELECT status, count(*) AS n FROM tasks "
+                "WHERE status IN ('queued', 'running', 'done', 'failed') GROUP BY status"
+            )
+        ).mappings().all()
+
+    counts = {r["status"]: r["n"] for r in rows}
+    TASKS_QUEUED.set(counts.get("queued", 0))
+    TASKS_RUNNING.set(counts.get("running", 0))
+    TASKS_DONE.set(counts.get("done", 0))
+    TASKS_FAILED.set(counts.get("failed", 0))
+
+
+async def sample_tasks_loop() -> None:
+    while True:
+        try:
+            await asyncio.to_thread(sample_tasks_once)
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            pass
+        await asyncio.sleep(TASKS_SAMPLE_S)
+
+
+# ==========================================
+# 6. FASTAPI APP, LIFESPAN & MIDDLEWARE
 # ==========================================
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    yield
-    engine.dispose()
+    sampler = asyncio.create_task(sample_tasks_loop())
+    try:
+        yield
+    finally:
+        sampler.cancel()
+        try:
+            await sampler
+        except asyncio.CancelledError:
+            pass
+        engine.dispose()
 
 
 app = FastAPI(
     lifespan=lifespan,
     title="Сервіс змін (/shifts)",
-    version="1.0.0",
-    description="CRUD-сервіс для ресурсу /shifts (варіант 21, пул БД 5, гістограма Г3, метрика М4).",
+    version="2.1.0",
+    description=(
+        "CRUD-сервіс для ресурсу /shifts (варіант 21, пул БД 5, гістограма Г3, "
+        "метрика М4 та черга задач ЛР4: q_lo=0.01, q_hi=0.99, T_poll=50ms, L=15s, Ф1, Д3)."
+    ),
 )
 
 
@@ -258,7 +361,7 @@ async def metrics_middleware(request: Request, call_next):
 
 
 # ==========================================
-# 6. ENDPOINTS: /shifts, /healthz, /livez, /metrics
+# 7. ENDPOINTS: /shifts, /tasks (ЛР4), /healthz, /livez, /metrics
 # ==========================================
 
 SHIFT_ID = Path(ge=1, le=2**63 - 1)
@@ -345,6 +448,108 @@ def delete_shift(id: int = SHIFT_ID, session: Session = Depends(get_session)):
         raise HTTPException(status_code=404, detail="Зміну не знайдено")
     session.delete(shift)
     session.commit()
+
+
+# ------------------------------------------------- ЛР4: задачі обробки (/shifts/{id}/tasks, /tasks)
+
+@app.post("/shifts/{id}/tasks", status_code=202, summary="Створити задачу обробки для чергування")
+def create_shift_task(id: int = SHIFT_ID, session: Session = Depends(get_session)):
+    shift = session.get(Shift, id)
+    if shift is None:
+        raise HTTPException(status_code=404, detail="Зміну не знайдено")
+
+    seed = random.randrange(1, SEED_MAX)
+    try:
+        row = session.execute(
+            text(
+                f"INSERT INTO tasks (record_id, seed) VALUES (:record_id, :seed) "
+                f"RETURNING {TASK_COLS}"
+            ),
+            {"record_id": id, "seed": seed},
+        ).mappings().one()
+        session.commit()
+    except IntegrityError as exc:
+        session.rollback()
+        if isinstance(exc.orig, pg_errors.ForeignKeyViolation):
+            raise HTTPException(status_code=404, detail="Зміну не знайдено")
+        raise HTTPException(status_code=400, detail="Помилка цілісності даних")
+
+    data = dict(row)
+    data["lr4_config"] = {
+        "q_lo": Q_LO,
+        "q_hi": Q_HI,
+        "poll_ms": POLL_MS,
+        "lease_s": LEASE_S,
+        "d3_mode": ACTIVE_D3,
+    }
+    return data
+
+
+@app.get("/tasks/{id}", summary="Стан задачі, результати (Ф1) та історія спроб")
+def get_task(id: int = SHIFT_ID, session: Session = Depends(get_session)):
+    task_row = session.execute(
+        text(f"SELECT {TASK_COLS} FROM tasks WHERE id = :id"),
+        {"id": id},
+    ).mappings().first()
+    if task_row is None:
+        raise HTTPException(status_code=404, detail="Задачу не знайдено")
+
+    results = session.execute(
+        text(
+            "SELECT id, task_id, token, worker_id, result, created_at "
+            "FROM task_results WHERE task_id = :id ORDER BY id"
+        ),
+        {"id": id},
+    ).mappings().all()
+
+    out = dict(task_row)
+    out["results"] = [dict(r) for r in results]
+    out["results_count"] = len(results)
+    out["result"] = dict(results[-1]) if results else None
+    return out
+
+
+@app.get("/tasks", summary="Перелік задач із кількістю результатів та статусом (Ф1 / Д3)")
+def list_tasks(
+    limit: int = Query(DEFAULT_LIMIT, ge=1, le=MAX_LIMIT),
+    offset: int = Query(0, ge=0, le=2**63 - 1),
+    status: Literal["queued", "running", "done", "failed"] | None = None,
+    session: Session = Depends(get_session),
+):
+    where_sql = "WHERE status = :status" if status is not None else ""
+    params: dict = {"limit": limit, "offset": offset}
+    if status is not None:
+        params["status"] = status
+
+    items = session.execute(
+        text(
+            f"SELECT t.id, t.record_id, t.status, t.seed, t.attempts, t.max_attempts, "
+            f"t.token, t.lease_until, t.worker_id, t.created_at, t.started_at, t.finished_at, "
+            f"COALESCE(tr.cnt, 0) AS results_count "
+            f"FROM tasks t "
+            f"LEFT JOIN (SELECT task_id, count(*) AS cnt FROM task_results GROUP BY task_id) tr "
+            f"ON tr.task_id = t.id "
+            f"{where_sql} "
+            f"ORDER BY t.id LIMIT :limit OFFSET :offset"
+        ),
+        params,
+    ).mappings().all()
+
+    total = session.scalar(
+        text(f"SELECT count(*) FROM tasks {where_sql}"),
+        {"status": status} if status is not None else {},
+    )
+    return {
+        "items": [dict(r) for r in items],
+        "total": total,
+        "limit": limit,
+        "offset": offset,
+        "d3_mode": ACTIVE_D3,
+        "lease_s": LEASE_S,
+        "poll_ms": POLL_MS,
+        "q_lo": Q_LO,
+        "q_hi": Q_HI,
+    }
 
 
 @app.get("/healthz")
