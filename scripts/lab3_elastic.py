@@ -187,8 +187,8 @@ def main():
 
     base_z = fixed["segments"][0]["target_rps"]
     spike_z = fixed["segments"][1]["target_rps"]
-    level_def = min(JUMP_FACTOR * x_by_n[1], 1.5 * x_by_n[R])
-    level_held = min(JUMP_FACTOR * x_held[1], 1.5 * x_held[R])
+    level_def = min(JUMP_FACTOR * x_by_n[1], 0.9 * x_by_n[R])
+    level_held = min(JUMP_FACTOR * x_held[1], 0.9 * x_held[R])
     timings = hpa_timings(hpa, h_rows, h_series, spike_begin, spike_end, p99_spike_fixed)
 
     out = []
@@ -203,7 +203,7 @@ def main():
       f"{fixed['segments'][0]['target_rps']:.0f} rps (0,3·X(1)), "
       f"{int(fixed['segments'][1]['duration_s'])} с на "
       f"{fixed['segments'][1]['target_rps']:.0f} rps "
-      f"(стрибок = min({JUMP_FACTOR:.1f}·X(1), 1,5·X({R})) за власним правилом X(N), "
+      f"(стрибок = min({JUMP_FACTOR:.1f}·X(1), 0,9·X({R})) за власним правилом X(N), "
       f"чинним на момент прогонів: {level_held:.0f} rps), "
       f"{int(fixed['segments'][2]['duration_s'])} с на "
       f"{fixed['segments'][2]['target_rps']:.0f} rps. T = {total} с.\n")
@@ -217,7 +217,7 @@ def main():
                            "рахувались, бо серія кроку 7 у тому самому стані машини "
                            "не перезнімалась.")
     w(f"За X(N) за визначенням рівні профілю були б: база 0,3·X(1) = "
-      f"{0.3 * x_by_n[1]:.0f} rps, стрибок min({JUMP_FACTOR:.1f}·X(1), 1,5·X({R})) = "
+      f"{0.3 * x_by_n[1]:.0f} rps, стрибок min({JUMP_FACTOR:.1f}·X(1), 0,9·X({R})) = "
       f"{level_def:.0f} rps. {repeat_note}\n")
     w(f"Потрібна кількість реплік d(t) за X(N) серії кроку 7 за визначенням: "
       + ", ".join(f"X({n}) = {x_by_n[n]:.0f}" for n in sorted(x_by_n))

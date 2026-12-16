@@ -17,7 +17,7 @@ from loadgen.step import (CONNS, FLUSH_LAG, REQ_PER_CONN, START_DELAY, STATUS_CO
                           STATUS_TIMEOUT, TIMEOUT, Buckets, Collector, Connections,
                           default_base, fetch, fmt, pct, sharpen_timer)
 
-SPIKE_FACTOR = 2.5      # варіант 19: рівень стрибка 1,5·X(1)
+SPIKE_FACTOR = 2.5      # варіант 19: рівень стрибка 2,5·X(1)
 BASE_FACTOR = 0.3       # рівні до і після стрибка: 0,3·X(1)
 SPIKE_CAP = 0.9         # стрибок не вище за 0,9·X(R)
 SEG_S = (30.0, 60.0, 90.0)
