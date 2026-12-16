@@ -50,8 +50,8 @@
 ## 2. Разова підготовка
 
 **1. Docker Desktop** запущений і має **не менше 6 CPU**. Чому: за Д1 чотири поди web по
-`requests.cpu` 500m стають по два на кожен worker (1 ядро запитів на вузол), плюс база,
-Prometheus і kube-state-metrics на control-plane. Перевірка:
+`requests.cpu` 500m стають по два на кожен agent (1 ядро запитів на вузол), плюс база,
+Prometheus і kube-state-metrics на agent. Перевірка:
 
 ```powershell
 docker info --format "{{.NCPU}} CPU, {{.MemTotal}} bytes"
